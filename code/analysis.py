@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy.stats import mannwhitneyu
+from scipy.stats import mannwhitneyu, pearsonr, spearmanr
 
 from . import config as cfg
 from . import data as dat
@@ -484,3 +484,163 @@ def control_frame_comparisons(frame, column, pairs=None, gene_col='Gene'):
                         'condition': column, 'test': cfg.BOXPLOT_CONTROL_TEST,
                         **result})
     return comparisons, results
+
+
+# ---------------------------------------------------------------------------
+# REPLICATE CORRELATIONS
+# ---------------------------------------------------------------------------
+
+
+def replicate_column(screen, editor, condition, rep):
+    """TableS1 column holding one replicate of one condition."""
+    template = cfg.REPLICATE_CONDITIONS[screen][condition]
+    if isinstance(template, dict):
+        template = template[editor]
+    return template.format(rep=rep, editor=editor)
+
+
+def replicate_label(rep):
+    """Column name a replicate's fold change is given in a replicate frame."""
+    return f'Rep {rep}'
+
+
+def replicate_category(frame):
+    """What each guide is colored by in the replicate figures.
+
+    Every guide gets a category, so none is left off a panel: its mutation
+    type as annotated (splice-acceptor and splice-donor pooled as 'Splice'),
+    or its control class under the ``REPLICATE_CONTROL_LABELS`` name. The
+    validation library's splice-site guides against pathway genes carry no
+    annotation and are 'Splice' too. A targeting guide with no annotation at
+    all falls back to 'No Mutation'.
+    """
+    muttype = frame['muttype'].astype('string')
+    category = muttype.mask(muttype.str.startswith('Splice', na=False),
+                            cfg.REPLICATE_SPLICE_LABEL)
+    if 'sgRNA_ID' in frame.columns:
+        is_splice = frame['sgRNA_ID'].astype(str).str.contains('splice_pool')
+        category = category.mask(is_splice, cfg.REPLICATE_SPLICE_LABEL)
+    for gene, label in cfg.REPLICATE_CONTROL_LABELS.items():
+        category = category.mask(frame['Gene'] == gene, label)
+    return category.fillna('No Mutation').astype(object)
+
+
+def replicate_lfc_frame(frame, screen, editor, condition,
+                        random_state=cfg.RANDOM_STATE):
+    """Per-replicate log2 fold change against Day 0 for one condition.
+
+    TableS1's ``_LFC`` columns are log2 normalized read counts; subtracting
+    the Day-0 column turns each into that replicate's log2 fold change against
+    the starting library. Returns one row per guide with a ``Rep n`` column
+    per replicate and a ``Category`` column to color by, shuffled so no
+    category is systematically drawn over another. Returns None when the
+    sheet lacks any of the columns, so a workbook exported without replicate
+    data is skipped rather than raising.
+    """
+    day0 = cfg.REPLICATE_DAY0_COLUMNS[screen].format(editor=editor)
+    columns = {rep: replicate_column(screen, editor, condition, rep)
+               for rep in cfg.REPLICATES}
+    if day0 not in frame.columns or any(c not in frame.columns
+                                        for c in columns.values()):
+        return None
+
+    keep = [c for c in ('sgRNA_ID', 'Gene', 'mutations') if c in frame.columns]
+    out = frame[keep].copy()
+    out['Category'] = replicate_category(frame)
+    for rep, column in columns.items():
+        out[replicate_label(rep)] = (pd.to_numeric(frame[column], errors='coerce')
+                                     - pd.to_numeric(frame[day0], errors='coerce'))
+    out = out.dropna(subset=[replicate_label(r) for r in cfg.REPLICATES])
+    return out.sample(frac=1, random_state=random_state).reset_index(drop=True)
+
+
+def replicate_panels(frames):
+    """Yield (screen, editor, condition, lfc_frame) for every replicate panel.
+
+    ``frames`` maps (screen, editor) to that screen's frame. Screens and
+    conditions come out in ``config.REPLICATE_CONDITIONS`` order.
+    """
+    for screen, conditions in cfg.REPLICATE_CONDITIONS.items():
+        for editor in ('ABE', 'CBE'):
+            frame = frames.get((screen, editor))
+            if frame is None:
+                continue
+            for condition in conditions:
+                lfc = replicate_lfc_frame(frame, screen, editor, condition)
+                if lfc is None or lfc.empty:
+                    continue
+                yield screen, editor, condition, lfc
+
+
+def replicate_correlation(lfc, rep_x, rep_y):
+    """Pearson and Spearman correlation between two replicates."""
+    x, y = lfc[replicate_label(rep_x)], lfc[replicate_label(rep_y)]
+    pearson, pearson_p = pearsonr(x, y)
+    spearman, _ = spearmanr(x, y)
+    return {'n_guides': len(lfc), 'pearson_r': pearson, 'pearson_p': pearson_p,
+            'spearman_r': spearman}
+
+
+def replicate_axis_limits(lfc, max_ticks=7, pad=0.25):
+    """One (limits, ticks) pair covering every replicate of a condition.
+
+    Both axes of a replicate panel are the same quantity, and the two panels
+    of a condition are read side by side, so all share one square range. It
+    is the full data range plus ``pad`` log2 units, so that a marker centred
+    on the most extreme value is drawn whole, rounded outward to whole tick
+    steps; every guide is therefore inside the axes.
+    """
+    values = lfc[[replicate_label(r) for r in cfg.REPLICATES]].to_numpy()
+    low, high = values.min() - pad, values.max() + pad
+    step = next(s for s in (1, 2, 4, 5, 10, 20)
+                if (np.ceil(high / s) - np.floor(low / s)) + 1 <= max_ticks or s == 20)
+    low, high = step * int(np.floor(low / step)), step * int(np.ceil(high / step))
+    return (low, high), list(range(low, high + step, step))
+
+
+# ---------------------------------------------------------------------------
+# HYPERACTIVATION VERSUS DROPOUT HIT COUNTS
+# ---------------------------------------------------------------------------
+
+
+def _count_hits(frame, gene, column, cutoff):
+    """Guides of one gene past a signed cutoff: above it if positive, below if negative."""
+    if frame is None or column not in frame.columns:
+        return 0
+    scores = frame.loc[frame['Gene'] == gene, column]
+    return int((scores > cutoff).sum() if cutoff > 0 else (scores < cutoff).sum())
+
+
+def hyperactivation_dropout_counts(gof_abe, gof_cbe, lof_abe, lof_cbe,
+                                   lof_erk_abe=None, lof_erk_cbe=None):
+    """Hyperactivation and dropout hit counts per gene and editor.
+
+    Hyperactivation hits are guides above ``HYPERACTIVATION_HIT_CUTOFF`` in the
+    LOF screen's dox-versus-untreated score; dropout hits are guides below
+    ``DROPOUT_HIT_CUTOFF`` in the GOF screen's DMSO-versus-Day-0 score.
+
+    The LOF library has no MAPK1 or MAPK3 guides. When the LOF-ERK frames are
+    given, the hyperactivation hits of that separate, ERK-focused screen are
+    counted by the same cutoff in ``*_hyperactivation_erk`` and included in
+    ``*_hyperactivation_total``. The two libraries share no gene, so nothing
+    is counted twice.
+    """
+    lof = {'ABE': lof_abe, 'CBE': lof_cbe}
+    gof = {'ABE': gof_abe, 'CBE': gof_cbe}
+    lof_erk = {'ABE': lof_erk_abe, 'CBE': lof_erk_cbe}
+
+    rows = []
+    for gene in cfg.GENES:
+        row = {'Gene': gene, 'Protein': cfg.GENE_PROTEIN_MAP.get(gene, gene)}
+        for editor in ('ABE', 'CBE'):
+            main = _count_hits(lof[editor], gene, cfg.HYPERACTIVATION_COLUMN,
+                               cfg.HYPERACTIVATION_HIT_CUTOFF)
+            erk = _count_hits(lof_erk[editor], gene, cfg.LOF_ERK_COLUMN,
+                              cfg.HYPERACTIVATION_HIT_CUTOFF)
+            row[f'{editor}_hyperactivation'] = main
+            row[f'{editor}_hyperactivation_erk'] = erk
+            row[f'{editor}_hyperactivation_total'] = main + erk
+            row[f'{editor}_dropout'] = _count_hits(
+                gof[editor], gene, cfg.DROPOUT_COLUMN, cfg.DROPOUT_HIT_CUTOFF)
+        rows.append(row)
+    return pd.DataFrame(rows)

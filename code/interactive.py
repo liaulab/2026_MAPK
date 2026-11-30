@@ -117,6 +117,26 @@ def repair_axis_labels(fig, axis: AxisLabelOpts, row=None, col=None):
     return fig
 
 
+def scale_markers(fig, factor):
+    """Multiply the marker size of every point trace in a figure.
+
+    The interactive figures inherit their point sizes from the print styles,
+    where a panel is a few centimetres across; on a web card several times
+    that size the same points are specks. This enlarges them for the site
+    without touching the shared style the print figures read. Traces drawn
+    without markers (lines, bars, heatmaps) are left alone.
+    """
+    for trace in fig.data:
+        if trace.type not in ('scatter', 'scattergl'):
+            continue
+        if 'markers' not in (trace.mode or 'markers'):
+            continue
+        size = trace.marker.size
+        if isinstance(size, (int, float)):
+            trace.marker.size = size * factor
+    return fig
+
+
 def add_pvalue_brackets(fig, comparisons, lab_order,
                         bracket: BracketStyleOpts = BRACKET,
                         scale: float = DEFAULT_SCALE):
@@ -169,16 +189,130 @@ def finish(fig, output: OutputOpts):
     return fig
 
 
+# Run inside each figure page once its plot exists (plotly substitutes the
+# plot's element id for {plot_id}).
+#
+# A figure is written auto-sized, at 100% of its container, so it fills the
+# card the site gives it rather than being drawn at its small print-derived
+# pixel size in the corner of a larger frame. 100% only resolves against
+# ancestors that have a height, and plotly's page gives them none, so this
+# sets it; without that the plot measures zero tall and the card is blank.
+#
+# The site draws one shared legend above a block of figures that all carry the
+# same one, and loads those figures with #nolegend so the inline copy is
+# dropped. A figure opened on its own has no such fragment and keeps its
+# legend. A URL fragment is used because it works on file:// pages, where the
+# site cannot reach into its iframes. The resize waits for that relayout:
+# both redraw the plot, and started together on a large figure they can leave
+# it blank.
+FIGURE_PAGE_SCRIPT = """
+var gd = document.getElementById('{plot_id}');
+document.documentElement.style.height = '100%';
+document.body.style.height = '100%';
+document.body.style.margin = '0';
+document.body.style.overflow = 'hidden';
+if (gd.parentNode && gd.parentNode !== document.body) { gd.parentNode.style.height = '100%'; }
+var fit = function () { Plotly.Plots.resize(gd); };
+if (window.location.hash.indexOf('nolegend') !== -1) {
+    Plotly.relayout(gd, {showlegend: false}).then(fit, fit);
+} else {
+    fit();
+}
+"""
+
+
+_NO_LEGEND_TRACES = {'heatmap', 'heatmapgl', 'contour', 'histogram2d', 'sankey',
+                     'table', 'surface'}
+
+
+def _css_color(value):
+    """A single CSS color out of a trace attribute, or None for an array."""
+    return value if isinstance(value, str) else None
+
+
+def legend_entries(fig):
+    """The figure's legend as ``[{'label', 'color'}]``, in drawn order.
+
+    Read off the traces the way plotly builds its legend: one entry per
+    distinct visible trace name, or per slice for a pie. Empty when the
+    legend is off, so a figure with nothing to key contributes none.
+    """
+    if fig.layout.showlegend is False:
+        return []
+    entries, seen = [], set()
+
+    def add(label, color):
+        if label is None or color is None or label in seen:
+            return
+        seen.add(label)
+        entries.append({'label': str(label), 'color': color})
+
+    for trace in fig.data:
+        # Sankeys and tables have no legend at all, and a heatmap is keyed by
+        # its colorbar; none of them contributes an entry.
+        if trace.type in _NO_LEGEND_TRACES or not hasattr(trace, 'showlegend'):
+            continue
+        if trace.showlegend is False or trace.visible is False:
+            continue
+        if trace.type == 'pie':
+            colors = list(getattr(trace.marker, 'colors', None) or [])
+            for label, color in zip(trace.labels or [], colors):
+                add(label, _css_color(color))
+            continue
+        marker = getattr(trace, 'marker', None)
+        line = getattr(trace, 'line', None)
+        color = (_css_color(getattr(marker, 'color', None))
+                 or _css_color(getattr(trace, 'fillcolor', None))
+                 or _css_color(getattr(line, 'color', None)))
+        add(trace.name, color)
+    # plotly shows a legend by default only when there is something to tell
+    # apart; a single unnamed series is not a legend.
+    if fig.layout.showlegend is None and len(entries) < 2:
+        return []
+    return entries
+
+
+def without_webgl(fig):
+    """The same figure with its WebGL scatter traces drawn as SVG.
+
+    be_scan draws its interactive scatterplots with ``Scattergl``. That is
+    the right choice for one large plot, but the site shows a whole analysis
+    at once, three panels to a row, and a browser keeps only about sixteen
+    WebGL contexts alive per page. Each ``Scattergl`` plot takes two, so past
+    eight panels the browser drops the oldest contexts and those plots keep
+    their axes but lose every point. SVG has no such limit, and the panels
+    here top out near 13,000 points, which it handles.
+    """
+    if not any(trace.type == 'scattergl' for trace in fig.data):
+        return fig
+    traces = []
+    for trace in fig.data:
+        if trace.type == 'scattergl':
+            spec = trace.to_plotly_json()
+            spec.pop('type', None)
+            trace = go.Scatter(**spec)
+        traces.append(trace)
+    return go.Figure(data=traces, layout=fig.layout)
+
+
 def save(fig, out_path, include_plotlyjs=None):
-    """Write a figure as a standalone HTML page at an explicit path."""
+    """Write a figure as a standalone HTML page that fills its container.
+
+    The figure's pixel size is dropped in favour of ``autosize``; callers that
+    need the designed size (the site, for each card's proportions) read
+    ``fig.layout.width`` / ``height`` before calling this.
+    """
     out_path = Path(out_path)
     if out_path.suffix != '.html':
         out_path = out_path.with_suffix('.html')
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig = without_webgl(fig)
+    fig.update_layout(width=None, height=None, autosize=True)
     fig.write_html(
         str(out_path),
         include_plotlyjs=PLOTLYJS if include_plotlyjs is None else include_plotlyjs,
-        full_html=True,
+        full_html=True, default_width='100%', default_height='100%',
+        post_script=FIGURE_PAGE_SCRIPT,
         config={'displaylogo': False, 'responsive': True,
                 'toImageButtonOptions': {'format': 'svg'}},
     )
@@ -189,28 +323,35 @@ class Manifest:
     """Record of every interactive figure written, for the site builder.
 
     Each entry carries the section it belongs to, the group it is filed under
-    on that section's page (a gene or a structure), a title, and the figure's
-    path relative to the site root.
+    within that section (a gene or a structure), a title, the figure's path
+    relative to the site root, the pixel size it was designed at and its
+    legend. The site uses the size for each card's proportions and the legend
+    to draw one shared color key over figures that have the same one.
     """
 
     def __init__(self, site_root):
         self.site_root = Path(site_root)
         self.entries = []
 
-    def add(self, path, section, group, title, caption='', height=None):
+    def add(self, path, section, group, title, caption='', height=None,
+            width=None, legend=None):
         self.entries.append({
             'section': section, 'group': group, 'title': title, 'caption': caption,
+            'width': int(width) if width else None,
             'height': int(height) if height else None,
+            'legend': legend or None,
             'path': Path(path).relative_to(self.site_root).as_posix(),
         })
         return path
 
     def save_figure(self, fig, out_path, section, group, title, caption=''):
-        # The figure knows its own pixel height; the site uses it so each
-        # frame matches its figure rather than a per-section guess.
+        # Read before saving: save() drops the pixel size so the figure can
+        # fill whatever card it is shown in.
+        width = getattr(fig.layout, 'width', None)
         height = getattr(fig.layout, 'height', None)
+        legend = legend_entries(fig)
         return self.add(save(fig, out_path), section, group, title, caption,
-                        height=height)
+                        height=height, width=width, legend=legend)
 
     def write(self, path):
         path = Path(path)
@@ -328,10 +469,17 @@ def posneg_stacked_bar_chart(
     style: BarStyleOpts = BARSTYLE,
     output: OutputOpts = OUTPUT,
     scale: float = DEFAULT_SCALE,
+    row_heights=None,
     ):
-    """Interactive twin of ``charts.posneg_stacked_bar_chart``."""
+    """Interactive twin of ``charts.posneg_stacked_bar_chart``.
+
+    ``row_heights`` is the (upper, lower) panel height ratio, the counterpart
+    of ``gridspec_kw={'height_ratios': ...}`` on the static figure; the
+    panels are equal when it is omitted.
+    """
     n_pos = len(pos_data_list)
-    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05)
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05,
+                        row_heights=list(row_heights) if row_heights else None)
 
     for data, color, label in zip(pos_data_list, colors[:n_pos], labels[:n_pos]):
         fig.add_trace(go.Bar(

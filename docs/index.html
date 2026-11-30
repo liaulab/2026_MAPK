@@ -1,123 +1,563 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAPK base-editing screens</title>
-<link rel="stylesheet" href="assets/style.css">
-<script>(function(){try{var t=localStorage.getItem('mapk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MAPK base-editor screens</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --panel: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #d9d9d9;
+    --accent: #4C72B0;
+    --accent-text: #ffffff;
+    --nav-hover: #eceef1;
+  }
+  html[data-theme="dark"] {
+    --bg: #16181c;
+    --panel: #ffffff;      /* the plot card itself stays light: figure axis
+                              text and ticks are drawn black and are only
+                              legible on a light background */
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --border: #33363c;
+    --accent: #7CCDF4;
+    --accent-text: #10131a;
+    --nav-hover: #1f2329;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+  #theme-toggle, #nav-toggle {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #1a1a1a;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  /* The figure list retracts out of the way; the button that hid it stays in
+     the header, in the same place, to bring it back. */
+  #nav-toggle { font-size: 1rem; line-height: 1; padding: 7px 11px; }
+  #layout { flex: 1 1 auto; display: flex; min-height: 0; }
+  nav#sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 10px 0;
+  }
+  /* Retracted: taken out of the layout entirely, so main gets the width back
+     and the nav buttons leave the tab order. Deliberately not animated -- a
+     width transition can be left stranded part-way by a browser that
+     throttles it, and a half-open sidebar is worse than an instant one. */
+  html[data-nav="hidden"] nav#sidebar { display: none; }
+  .nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 9px 20px;
+    font: inherit;
+    font-size: 0.87rem;
+    color: var(--text);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: var(--nav-hover); }
+  .nav-item.active {
+    border-left-color: var(--accent);
+    background: var(--nav-hover);
+    font-weight: 600;
+  }
+  .nav-count { color: var(--muted); font-weight: 400; }
+  .nav-rule { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
+  main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 20px 28px 48px;
+  }
+  #category-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+  #category-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 18px;
+    max-width: 90ch;
+  }
+  #figures-container { display: flex; flex-direction: column; gap: 26px; }
+  .segment-block { display: flex; flex-direction: column; gap: 12px; }
+  .segment-heading {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .segment-heading .nav-count { margin-left: 6px; font-size: 0.8rem; }
+  .figure-grid { display: grid; gap: 20px; align-items: start; }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    color: #1a1a1a;
+  }
+  .legend-swatch { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+  .figure-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .figure-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: #1a1a1a;
+    background: #fbfbfc;
+    flex-shrink: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .figure-title .name { flex: 0 1 auto; }
+  .figure-title .note {
+    flex: 1 1 auto;
+    font-weight: 400;
+    font-size: 0.76rem;
+    color: #6b6b6b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .figure-title a {
+    flex-shrink: 0;
+    font-weight: 400;
+    font-size: 0.76rem;
+    color: #4C72B0;
+    text-decoration: none;
+  }
+  .figure-title a:hover { text-decoration: underline; }
+  .figure-frame-wrap { width: 100%; overflow: hidden; flex: 1 1 auto; }
+  .figure-frame { width: 100%; height: 100%; border: 0; display: block; }
+  #empty-state { color: #8a8a8a; font-size: 0.9rem; padding: 60px 0; }
+  /* Overview */
+  .overview { max-width: 90ch; font-size: 0.9rem; line-height: 1.55; }
+  .overview table {
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    background: var(--panel);
+    color: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .overview th, .overview td { padding: 6px 14px; text-align: left; border-bottom: 1px solid #e6e6e6; }
+  .overview td.num, .overview th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .overview tr:last-child td { border-bottom: 0; }
+  .overview .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 14px 0 6px; padding: 0; list-style: none; }
+  .overview .cards button {
+    width: 100%; height: 100%; text-align: left; cursor: pointer; font: inherit;
+    background: var(--panel); color: #1a1a1a; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .overview .cards button:hover { border-color: var(--accent); }
+  .overview .cards strong { display: block; font-size: 0.88rem; }
+  .overview .cards span { font-size: 0.78rem; color: #6b6b6b; }
+  footer {
+    flex-shrink: 0;
+    padding: 6px 20px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: inherit; }
+  /* On a narrow window the grid is one column, and a card asked to span two
+     would force a second one off the edge. */
+  @media (max-width: 900px) {
+    nav#sidebar { width: 200px; }
+    main { padding: 16px 14px 40px; }
+    .figure-card { grid-column: auto !important; }
+  }
+</style>
 </head>
 <body>
-<header class="site">
-  <div class="inner">
-    <div class="masthead">
-      <div>
-        <h1><a href="index.html" style="text-decoration:none;color:inherit">MAPK base-editing screens</a></h1>
-        <p class="lede">An interactive companion to the manuscript</p>
-      </div>
-      <button id="theme" class="theme" type="button" hidden
-              aria-label="Switch between automatic, light and dark appearance">Theme</button>
+<header>
+  <div class="header-left">
+    <button id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="true"
+            title="Hide the figure list">&#9776;</button>
+    <div>
+      <h1>MAPK base-editor screens</h1>
+      <p>Companion to the manuscript&#x27;s static figures.</p>
     </div>
   </div>
+  <button id="theme-toggle" type="button">Dark mode</button>
 </header>
-<main>
-  <h2>Explore the data</h2>
-  <ul class="cards">
-    <li class="card">
-      <h3><a href="scatterplots-gof.html">GOF Screens Scatterplots</a></h3>
-      <span class="count">22 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="scatterplots-lof.html">LOF Screens Scatterplots</a></h3>
-      <span class="count">22 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="scatterplots-meki.html">MEKi Screens Scatterplots</a></h3>
-      <span class="count">7 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="pocket-pdb.html">Hits Inside and Outside Pocket (PDB structures)</a></h3>
-      <span class="count">22 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="pocket-alphafold.html">Hits Inside and Outside Pocket (AlphaFold models)</a></h3>
-      <span class="count">58 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="splice-heatmaps.html">Splice-sgRNA Heatmaps</a></h3>
-      <span class="count">10 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="boxplots.html">Boxplots</a></h3>
-      <span class="count">64 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="sankey.html">Validated Hits Sankey</a></h3>
-      <span class="count">1 figure</span>
-    </li>
-    <li class="card">
-      <h3><a href="trajectory.html">GMM Clustering and Trajectory</a></h3>
-      <span class="count">13 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="lof-vs-dms.html">Hyperactivation vs Deep Mutational Scanning</a></h3>
-      <span class="count">8 figures</span>
-    </li>
-    <li class="card">
-      <h3><a href="cbioportal.html">cBioPortal and Structure Comparison Lollipops</a></h3>
-      <span class="count">17 figures</span>
-    </li>
-  </ul>
-  <h2>Screens</h2>
-  <table class="summary">
-    <thead><tr><th>Screen</th><th>Editor</th><th>Guides</th><th>Genes</th><th>Conditions</th></tr></thead>
-    <tbody>
-      <tr><td>gof</td><td>ABE</td><td class='num'>15,656</td><td class='num'>24</td><td class='num'>11</td></tr>
-      <tr><td>gof</td><td>CBE</td><td class='num'>15,614</td><td class='num'>24</td><td class='num'>11</td></tr>
-      <tr><td>lof</td><td>ABE</td><td class='num'>14,484</td><td class='num'>22</td><td class='num'>2</td></tr>
-      <tr><td>lof</td><td>CBE</td><td class='num'>14,439</td><td class='num'>22</td><td class='num'>2</td></tr>
-      <tr><td>meki</td><td>ABE</td><td class='num'>7,775</td><td class='num'>9</td><td class='num'>19</td></tr>
-      <tr><td>meki</td><td>CBE</td><td class='num'>7,789</td><td class='num'>9</td><td class='num'>19</td></tr>
-      <tr><td>valid</td><td>ABE</td><td class='num'>872</td><td class='num'>24</td><td class='num'>20</td></tr>
-      <tr><td>valid</td><td>CBE</td><td class='num'>731</td><td class='num'>24</td><td class='num'>11</td></tr>
-      <tr><td>lof_erk</td><td>ABE</td><td class='num'>358</td><td class='num'>3</td><td class='num'>2</td></tr>
-      <tr><td>lof_erk</td><td>CBE</td><td class='num'>369</td><td class='num'>2</td><td class='num'>2</td></tr>
-    </tbody>
-  </table>
 
-</main>
-<footer class="site">
-  <div class="inner">
-    <p>Interactive companion to the MAPK base-editing screen manuscript.
-       Figures generated with <a href="https://github.com/liaulab/be-scan">be_scan</a>
-       and Plotly. Built 2026-08-31.</p>
-    <p>Every figure is also available as a print-ready SVG in the repository
-       under <code>Outputs/</code>. Screen data is in
-       <code>TableS1-ScreenData.xlsx</code>.</p>
-  </div>
+<div id="layout">
+  <nav id="sidebar" aria-label="Figure categories"></nav>
+  <main id="main-content">
+    <h2 id="category-title"></h2>
+    <div id="category-desc"></div>
+    <div id="figures-container">
+      <div id="empty-state">Loading figure list&hellip;</div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  Figures generated with <a href="https://github.com/liaulab/be-scan">be_scan</a> and Plotly.
+  Print-ready SVGs of every figure are in the repository under <code>Outputs/</code>;
+  screen data is in <code>TableS1-ScreenData.xlsx</code>. Built <span id="built"></span>.
 </footer>
-<script>// Theme toggle, cycling auto -> light -> dark. The choice is remembered per
-// browser. Without JS the button stays hidden and the page follows the OS.
+
+<script>
+// The figure list is embedded rather than fetched, so this page works when it
+// is opened as a plain file:// document, where fetch() of a sibling file is
+// blocked. Written by code/website.py from figures/manifest.json.
+var SITE = {"sections":[{"slug":"scatterplots-gof","title":"GOF Scatterplots","blurb":"Resistance screens: base-editing Z-score against amino-acid position, one panel per gene, every inhibitor on the same axes. Circles are ABE, diamonds CBE. Open a panel on its own for a legend that hides or isolates a condition when clicked.","minWidth":460,"columns":3,"count":22,"segments":[{"heading":null,"legend":[{"label":"DMSO-Day0-Z","color":"#a9a9a9"},{"label":"ERKi-DMSO-Z","color":"#e9b5b5"},{"label":"KRASi-DMSO-Z","color":"#75cbe6"},{"label":"SHP2i-DMSO-Z","color":"#7584e6"},{"label":"Trametinib-DMSO-Z","color":"#75e6ae"},{"label":"RAFi-DMSO-Z","color":"#e69f75"}],"figures":[{"src":"figures/scatterplots-gof/GOF-SHC1.html","title":"SHC1","note":"GOF · all conditions · 12978 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-GRB2.html","title":"GRB2","note":"GOF · all conditions · 3576 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-PTPN11.html","title":"PTPN11","note":"GOF · all conditions · 9162 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-KRAS.html","title":"KRAS","note":"GOF · all conditions · 2382 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-NRAS.html","title":"NRAS","note":"GOF · all conditions · 2904 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-HRAS.html","title":"HRAS","note":"GOF · all conditions · 3804 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-MRAS.html","title":"MRAS","note":"GOF · all conditions · 3990 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-PPP1CA.html","title":"PPP1CA","note":"GOF · all conditions · 6912 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-PPP1CB.html","title":"PPP1CB","note":"GOF · all conditions · 4578 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-PPP1CC.html","title":"PPP1CC","note":"GOF · all conditions · 4770 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-SHOC2.html","title":"SHOC2","note":"GOF · all conditions · 8292 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-ARAF.html","title":"ARAF","note":"GOF · all conditions · 13014 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-BRAF.html","title":"BRAF","note":"GOF · all conditions · 11742 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-RAF1.html","title":"RAF1","note":"GOF · all conditions · 10770 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-KSR1.html","title":"KSR1","note":"GOF · all conditions · 19806 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-KSR2.html","title":"KSR2","note":"GOF · all conditions · 19092 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-MAP2K1.html","title":"MAP2K1","note":"GOF · all conditions · 7236 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-MAP2K2.html","title":"MAP2K2","note":"GOF · all conditions · 8766 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-DUSP4.html","title":"DUSP4","note":"GOF · all conditions · 8976 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-DUSP6.html","title":"DUSP6","note":"GOF · all conditions · 7380 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-MAPK1.html","title":"MAPK1","note":"GOF · all conditions · 5826 points","w":680,"h":442},{"src":"figures/scatterplots-gof/GOF-MAPK3.html","title":"MAPK3","note":"GOF · all conditions · 8058 points","w":680,"h":442}]}]},{"slug":"scatterplots-lof","title":"LOF Scatterplots","blurb":"Dropout beside hyperactivation: base-editing Z-score against amino-acid position, one panel per gene. Circles are ABE, diamonds CBE.","minWidth":460,"columns":3,"count":22,"segments":[{"heading":null,"legend":[{"label":"DMSO-Day0-Z","color":"#a9a9a9"},{"label":"Dox-UT-Z","color":"#722f37"}],"figures":[{"src":"figures/scatterplots-lof/LOF-SHC1.html","title":"SHC1","note":"LOF · all conditions · 4326 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-GRB2.html","title":"GRB2","note":"LOF · all conditions · 1192 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-PTPN11.html","title":"PTPN11","note":"LOF · all conditions · 3054 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-KRAS.html","title":"KRAS","note":"LOF · all conditions · 794 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-NRAS.html","title":"NRAS","note":"LOF · all conditions · 966 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-HRAS.html","title":"HRAS","note":"LOF · all conditions · 1269 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-MRAS.html","title":"MRAS","note":"LOF · all conditions · 1330 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-PPP1CA.html","title":"PPP1CA","note":"LOF · all conditions · 2304 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-PPP1CB.html","title":"PPP1CB","note":"LOF · all conditions · 1525 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-PPP1CC.html","title":"PPP1CC","note":"LOF · all conditions · 1591 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-SHOC2.html","title":"SHOC2","note":"LOF · all conditions · 2764 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-ARAF.html","title":"ARAF","note":"LOF · all conditions · 4337 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-BRAF.html","title":"BRAF","note":"LOF · all conditions · 3911 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-RAF1.html","title":"RAF1","note":"LOF · all conditions · 3590 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-KSR1.html","title":"KSR1","note":"LOF · all conditions · 6595 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-KSR2.html","title":"KSR2","note":"LOF · all conditions · 6361 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-MAP2K1.html","title":"MAP2K1","note":"LOF · all conditions · 2415 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-MAP2K2.html","title":"MAP2K2","note":"LOF · all conditions · 2915 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-DUSP4.html","title":"DUSP4","note":"LOF · all conditions · 2993 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-DUSP6.html","title":"DUSP6","note":"LOF · all conditions · 2459 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-MAPK1.html","title":"MAPK1","note":"LOF · all conditions · 971 points","w":680,"h":442},{"src":"figures/scatterplots-lof/LOF-MAPK3.html","title":"MAPK3","note":"LOF · all conditions · 1343 points","w":680,"h":442}]}]},{"slug":"scatterplots-meki","title":"MEKi Scatterplots","blurb":"MEK-inhibitor screens: base-editing Z-score against amino-acid position, one panel per gene, every condition on the same axes. Circles are ABE, diamonds CBE. Open a panel on its own for a legend that hides or isolates a condition when clicked.","minWidth":460,"columns":3,"count":7,"segments":[{"heading":null,"legend":[{"label":"APS_Adagrasib-DMSO-Z","color":"#779374"},{"label":"Avutametinib-DMSO-Z","color":"#a4cba0"},{"label":"Cobimetinib-DMSO-Z","color":"#488e6b"},{"label":"DMSO-Day0-Z","color":"#a9a9a9"},{"label":"GDC0623-DMSO-Z","color":"#66c897"},{"label":"MAP855-DMSO-Z","color":"#8eaf8a"},{"label":"Mirdametinib-DMSO-Z","color":"#57aa80"},{"label":"Selumetinib-DMSO-Z","color":"#396f54"},{"label":"Trametiglue-DMSO-Z","color":"#bbe8b7"},{"label":"Trametinib-DMSO-Z","color":"#75e6ae"}],"figures":[{"src":"figures/scatterplots-meki/MEKi-ARAF.html","title":"ARAF","note":"MEKi · all conditions · 21610 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-BRAF.html","title":"BRAF","note":"MEKi · all conditions · 19410 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-RAF1.html","title":"RAF1","note":"MEKi · all conditions · 17830 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-KSR1.html","title":"KSR1","note":"MEKi · all conditions · 32870 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-KSR2.html","title":"KSR2","note":"MEKi · all conditions · 31760 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-MAP2K1.html","title":"MAP2K1","note":"MEKi · all conditions · 12030 points","w":680,"h":442},{"src":"figures/scatterplots-meki/MEKi-MAP2K2.html","title":"MAP2K2","note":"MEKi · all conditions · 14490 points","w":680,"h":442}]}]},{"slug":"boxplots","title":"Boxplots","blurb":"Z-score distribution of every guide targeting each gene, one panel per screen, editor and condition, with the non-targeting and essential-splice-site controls on the same axis. The last block brackets the two-sided Mann-Whitney U test of controls against essential guides, within each editor.","minWidth":460,"columns":null,"count":64,"segments":[{"heading":"GOF ABE","legend":null,"figures":[{"src":"figures/boxplots/GOF-ABE-DMSO-Day0-Z.html","title":"DMSO-Day0-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-SHP2i-DMSO-Z.html","title":"SHP2i-DMSO-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-KRASi-DMSO-Z.html","title":"KRASi-DMSO-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-RAFi-DMSO-Z.html","title":"RAFi-DMSO-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-Trametinib-DMSO-Z.html","title":"Trametinib-DMSO-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-ERKi-DMSO-Z.html","title":"ERKi-DMSO-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-SHP2i-Day0-Z.html","title":"SHP2i-Day0-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-KRASi-Day0-Z.html","title":"KRASi-Day0-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-RAFi-Day0-Z.html","title":"RAFi-Day0-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-Trametinib-Day0-Z.html","title":"Trametinib-Day0-Z","note":"15656 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-ABE-ERKi-Day0-Z.html","title":"ERKi-Day0-Z","note":"15656 guides","w":1209,"h":307}]},{"heading":"GOF CBE","legend":null,"figures":[{"src":"figures/boxplots/GOF-CBE-DMSO-Day0-Z.html","title":"DMSO-Day0-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-SHP2i-DMSO-Z.html","title":"SHP2i-DMSO-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-KRASi-DMSO-Z.html","title":"KRASi-DMSO-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-RAFi-DMSO-Z.html","title":"RAFi-DMSO-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-Trametinib-DMSO-Z.html","title":"Trametinib-DMSO-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-ERKi-DMSO-Z.html","title":"ERKi-DMSO-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-SHP2i-Day0-Z.html","title":"SHP2i-Day0-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-KRASi-Day0-Z.html","title":"KRASi-Day0-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-RAFi-Day0-Z.html","title":"RAFi-Day0-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-Trametinib-Day0-Z.html","title":"Trametinib-Day0-Z","note":"15614 guides","w":1209,"h":307},{"src":"figures/boxplots/GOF-CBE-ERKi-Day0-Z.html","title":"ERKi-Day0-Z","note":"15614 guides","w":1209,"h":307}]},{"heading":"MEKi ABE","legend":null,"figures":[{"src":"figures/boxplots/MEKi-ABE-DMSO-Day0-Z.html","title":"DMSO-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Trametinib-DMSO-Z.html","title":"Trametinib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Trametiglue-DMSO-Z.html","title":"Trametiglue-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-GDC0623-DMSO-Z.html","title":"GDC0623-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Avutametinib-DMSO-Z.html","title":"Avutametinib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Selumetinib-DMSO-Z.html","title":"Selumetinib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Mirdametinib-DMSO-Z.html","title":"Mirdametinib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-MAP855-DMSO-Z.html","title":"MAP855-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Cobimetinib-DMSO-Z.html","title":"Cobimetinib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-APS_Adagrasib-DMSO-Z.html","title":"APS_Adagrasib-DMSO-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Trametinib-Day0-Z.html","title":"Trametinib-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Trametiglue-Day0-Z.html","title":"Trametiglue-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-GDC0623-Day0-Z.html","title":"GDC0623-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Avutametinib-Day0-Z.html","title":"Avutametinib-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Selumetinib-Day0-Z.html","title":"Selumetinib-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Mirdametinib-Day0-Z.html","title":"Mirdametinib-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-MAP855-Day0-Z.html","title":"MAP855-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-Cobimetinib-Day0-Z.html","title":"Cobimetinib-Day0-Z","note":"7775 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-ABE-APS_Adagrasib-Day0-Z.html","title":"APS_Adagrasib-Day0-Z","note":"7775 guides","w":604,"h":307}]},{"heading":"MEKi CBE","legend":null,"figures":[{"src":"figures/boxplots/MEKi-CBE-DMSO-Day0-Z.html","title":"DMSO-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Trametinib-DMSO-Z.html","title":"Trametinib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Trametiglue-DMSO-Z.html","title":"Trametiglue-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-GDC0623-DMSO-Z.html","title":"GDC0623-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Avutametinib-DMSO-Z.html","title":"Avutametinib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Selumetinib-DMSO-Z.html","title":"Selumetinib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Mirdametinib-DMSO-Z.html","title":"Mirdametinib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-MAP855-DMSO-Z.html","title":"MAP855-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Cobimetinib-DMSO-Z.html","title":"Cobimetinib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-APS_Adagrasib-DMSO-Z.html","title":"APS_Adagrasib-DMSO-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Trametinib-Day0-Z.html","title":"Trametinib-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Trametiglue-Day0-Z.html","title":"Trametiglue-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-GDC0623-Day0-Z.html","title":"GDC0623-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Avutametinib-Day0-Z.html","title":"Avutametinib-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Selumetinib-Day0-Z.html","title":"Selumetinib-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Mirdametinib-Day0-Z.html","title":"Mirdametinib-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-MAP855-Day0-Z.html","title":"MAP855-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-Cobimetinib-Day0-Z.html","title":"Cobimetinib-Day0-Z","note":"7789 guides","w":604,"h":307},{"src":"figures/boxplots/MEKi-CBE-APS_Adagrasib-Day0-Z.html","title":"APS_Adagrasib-Day0-Z","note":"7789 guides","w":604,"h":307}]},{"heading":"LOF ABE","legend":null,"figures":[{"src":"figures/boxplots/LOF-ABE-Dox-UT-Z.html","title":"Dox-UT-Z","note":"14484 guides","w":1209,"h":307}]},{"heading":"LOF CBE","legend":null,"figures":[{"src":"figures/boxplots/LOF-CBE-Dox-UT-Z.html","title":"Dox-UT-Z","note":"14439 guides","w":1209,"h":307}]},{"heading":"Controls versus essential","legend":null,"figures":[{"src":"figures/boxplots/GOF-DMSO-Day0-Z-controls.html","title":"GOF, DMSO-Day0-Z","note":"ABE Control vs ABE Essential p = 4.78e-06; CBE Control vs CBE Essential p = 0.0059","w":460,"h":307},{"src":"figures/boxplots/LOF-UT-Day0-Z-controls.html","title":"LOF, UT-Day0-Z","note":"ABE Control vs ABE Essential p = 6.89e-10; CBE Control vs CBE Essential p = 4.46e-10","w":460,"h":307}]}]},{"slug":"hit-counts","title":"Hit Counts","blurb":"Guides per gene that hyperactivate the pathway (above) or drop out untreated (below), stacked by editor. The LOF library has no ERK guides; the second panel adds the hits of the separate ERK-focused hyperactivation screen.","minWidth":460,"columns":null,"count":2,"segments":[{"heading":null,"legend":null,"figures":[{"src":"figures/hit-counts/hit-counts-LOF-library.html","title":"LOF library alone","note":"No ERK guides in the LOF library","w":755,"h":377},{"src":"figures/hit-counts/hit-counts-with-ERK.html","title":"With the ERK-focused screen","note":"ERK2 hyperactivation hits from the separate LOF-ERK screen, same cutoff","w":755,"h":377}]}]},{"slug":"pocket-pdb","title":"Pocket Hits (co-crystal)","blurb":"Resistance hits classified as inside or outside the drug-binding pocket, using five inhibitor co-crystal structures.","minWidth":380,"columns":null,"count":22,"segments":[{"heading":"Overview","legend":null,"figures":[{"src":"figures/pocket-pdb/Co-crystal-stacked-bar.html","title":"Hits by pocket class","note":"","w":453,"h":302},{"src":"figures/pocket-pdb/Co-crystal-broken-bar.html","title":"Hits including off-node (broken axis)","note":"","w":453,"h":272}]},{"heading":"PTPN11 7JVM","legend":null,"figures":[{"src":"figures/pocket-pdb/PTPN11-7JVM-distance-histogram.html","title":"Distance to ligand","note":"Batoprotafib - SHP2i-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-pdb/PTPN11-7JVM-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-pdb/PTPN11-7JVM-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-pdb/PTPN11-7JVM-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"KRAS 6UT0","legend":null,"figures":[{"src":"figures/pocket-pdb/KRAS-6UT0-distance-histogram.html","title":"Distance to ligand","note":"Adagrasib - KRASi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-pdb/KRAS-6UT0-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-pdb/KRAS-6UT0-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-pdb/KRAS-6UT0-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"BRAF 5C9C","legend":null,"figures":[{"src":"figures/pocket-pdb/BRAF-5C9C-distance-histogram.html","title":"Distance to ligand","note":"LY3009120 - RAFi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-pdb/BRAF-5C9C-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-pdb/BRAF-5C9C-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-pdb/BRAF-5C9C-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAP2K1 7JUR","legend":null,"figures":[{"src":"figures/pocket-pdb/MAP2K1-7JUR-distance-histogram.html","title":"Distance to ligand","note":"Trametinib - Trametinib-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-pdb/MAP2K1-7JUR-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-pdb/MAP2K1-7JUR-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-pdb/MAP2K1-7JUR-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAPK1 6RQ4","legend":null,"figures":[{"src":"figures/pocket-pdb/MAPK1-6RQ4-distance-histogram.html","title":"Distance to ligand","note":"Temuterkib - ERKi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-pdb/MAPK1-6RQ4-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-pdb/MAPK1-6RQ4-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-pdb/MAPK1-6RQ4-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]}]},{"slug":"pocket-alphafold","title":"Pocket Hits (AlphaFold)","blurb":"The same analysis extended to every paralog, using AlphaFold models with the inhibitor aligned into the pocket.","minWidth":380,"columns":null,"count":58,"segments":[{"heading":"Overview","legend":null,"figures":[{"src":"figures/pocket-alphafold/AlphaFold-stacked-bar.html","title":"Hits by pocket class","note":"","w":907,"h":302},{"src":"figures/pocket-alphafold/AlphaFold-broken-bar.html","title":"Hits including off-node (broken axis)","note":"","w":907,"h":272}]},{"heading":"PTPN11 PTPN11-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/PTPN11-PTPN11-AF-distance-histogram.html","title":"Distance to ligand","note":"Batoprotafib - SHP2i-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/PTPN11-PTPN11-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/PTPN11-PTPN11-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/PTPN11-PTPN11-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"KRAS KRAS-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/KRAS-KRAS-AF-distance-histogram.html","title":"Distance to ligand","note":"Adagrasib - KRASi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/KRAS-KRAS-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/KRAS-KRAS-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/KRAS-KRAS-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"NRAS NRAS-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/NRAS-NRAS-AF-distance-histogram.html","title":"Distance to ligand","note":"Adagrasib - KRASi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/NRAS-NRAS-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/NRAS-NRAS-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/NRAS-NRAS-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"HRAS HRAS-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/HRAS-HRAS-AF-distance-histogram.html","title":"Distance to ligand","note":"Adagrasib - KRASi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/HRAS-HRAS-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/HRAS-HRAS-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/HRAS-HRAS-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MRAS MRAS-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/MRAS-MRAS-AF-distance-histogram.html","title":"Distance to ligand","note":"Adagrasib - KRASi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/MRAS-MRAS-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/MRAS-MRAS-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/MRAS-MRAS-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"ARAF ARAF-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/ARAF-ARAF-AF-distance-histogram.html","title":"Distance to ligand","note":"LY3009120 - RAFi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/ARAF-ARAF-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/ARAF-ARAF-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/ARAF-ARAF-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"BRAF BRAF-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/BRAF-BRAF-AF-distance-histogram.html","title":"Distance to ligand","note":"LY3009120 - RAFi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/BRAF-BRAF-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/BRAF-BRAF-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/BRAF-BRAF-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"RAF1 RAF1-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/RAF1-RAF1-AF-distance-histogram.html","title":"Distance to ligand","note":"LY3009120 - RAFi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/RAF1-RAF1-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/RAF1-RAF1-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/RAF1-RAF1-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAP2K1 MAP2K1-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/MAP2K1-MAP2K1-AF-distance-histogram.html","title":"Distance to ligand","note":"Trametinib - Trametinib-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/MAP2K1-MAP2K1-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/MAP2K1-MAP2K1-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/MAP2K1-MAP2K1-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAP2K2 MAP2K2-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/MAP2K2-MAP2K2-AF-distance-histogram.html","title":"Distance to ligand","note":"Trametinib - Trametinib-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/MAP2K2-MAP2K2-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/MAP2K2-MAP2K2-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/MAP2K2-MAP2K2-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAPK1 MAPK1-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/MAPK1-MAPK1-AF-distance-histogram.html","title":"Distance to ligand","note":"Temuterkib - ERKi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/MAPK1-MAPK1-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/MAPK1-MAPK1-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/MAPK1-MAPK1-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"MAPK3 MAPK3-AF","legend":null,"figures":[{"src":"figures/pocket-alphafold/MAPK3-MAPK3-AF-distance-histogram.html","title":"Distance to ligand","note":"Temuterkib - ERKi-DMSO-Z","w":604,"h":181},{"src":"figures/pocket-alphafold/MAPK3-MAPK3-AF-boxplot.html","title":"Hit scores by pocket class","note":"","w":226,"h":302},{"src":"figures/pocket-alphafold/MAPK3-MAPK3-AF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/MAPK3-MAPK3-AF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"AllRAS (pooled)","legend":[{"label":"In Pocket","color":"#C19EE0"},{"label":"Out Pocket","color":"#7CCDF4"},{"label":"Other Genes","color":"#FFCCCC"}],"figures":[{"src":"figures/pocket-alphafold/AllRAS-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/AllRAS-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"AllRAF (pooled)","legend":[{"label":"In Pocket","color":"#C19EE0"},{"label":"Out Pocket","color":"#7CCDF4"},{"label":"Other Genes","color":"#FFCCCC"}],"figures":[{"src":"figures/pocket-alphafold/AllRAF-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/AllRAF-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"AllMEK (pooled)","legend":[{"label":"In Pocket","color":"#C19EE0"},{"label":"Out Pocket","color":"#7CCDF4"},{"label":"Other Genes","color":"#FFCCCC"}],"figures":[{"src":"figures/pocket-alphafold/AllMEK-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/AllMEK-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]},{"heading":"AllERK (pooled)","legend":[{"label":"In Pocket","color":"#C19EE0"},{"label":"Out Pocket","color":"#7CCDF4"},{"label":"Other Genes","color":"#FFCCCC"}],"figures":[{"src":"figures/pocket-alphafold/AllERK-ABE-pie.html","title":"ABE hit composition","note":"","w":377,"h":302},{"src":"figures/pocket-alphafold/AllERK-CBE-pie.html","title":"CBE hit composition","note":"","w":377,"h":302}]}]},{"slug":"cbioportal","title":"cBioPortal Lollipops","blurb":"Pocket distance, validated screen hits and patient mutation counts on one position axis.","minWidth":460,"columns":2,"count":17,"segments":[{"heading":"PTPN11","legend":null,"figures":[{"src":"figures/cbioportal/PTPN11-co-crystal.html","title":"co-crystal structure","note":"143 patient mutations","w":960,"h":652},{"src":"figures/cbioportal/PTPN11-AlphaFold.html","title":"AlphaFold structure","note":"143 patient mutations","w":960,"h":652}]},{"heading":"KRAS","legend":null,"figures":[{"src":"figures/cbioportal/KRAS-co-crystal.html","title":"co-crystal structure","note":"777 patient mutations","w":960,"h":652},{"src":"figures/cbioportal/KRAS-AlphaFold.html","title":"AlphaFold structure","note":"777 patient mutations","w":960,"h":652}]},{"heading":"BRAF","legend":null,"figures":[{"src":"figures/cbioportal/BRAF-co-crystal.html","title":"co-crystal structure","note":"770 patient mutations","w":960,"h":652},{"src":"figures/cbioportal/BRAF-AlphaFold.html","title":"AlphaFold structure","note":"770 patient mutations","w":960,"h":652}]},{"heading":"MAP2K1","legend":null,"figures":[{"src":"figures/cbioportal/MAP2K1-co-crystal.html","title":"co-crystal structure","note":"103 patient mutations","w":960,"h":652},{"src":"figures/cbioportal/MAP2K1-AlphaFold.html","title":"AlphaFold structure","note":"103 patient mutations","w":960,"h":652}]},{"heading":"MAPK1","legend":null,"figures":[{"src":"figures/cbioportal/MAPK1-co-crystal.html","title":"co-crystal structure","note":"69 patient mutations","w":960,"h":652},{"src":"figures/cbioportal/MAPK1-AlphaFold.html","title":"AlphaFold structure","note":"69 patient mutations","w":960,"h":652}]},{"heading":"NRAS","legend":null,"figures":[{"src":"figures/cbioportal/NRAS-AlphaFold.html","title":"AlphaFold structure","note":"301 patient mutations","w":960,"h":652}]},{"heading":"HRAS","legend":[{"label":"Distance","color":"#000000"},{"label":"SHP2i-DMSO-Z CBE","color":"#7584E6"},{"label":"KRASi-DMSO-Z ABE","color":"#75CBE6"},{"label":"Trametinib-DMSO-Z ABE","color":"#75E6AE"},{"label":"cBioPortal","color":"#888888"}],"figures":[{"src":"figures/cbioportal/HRAS-AlphaFold.html","title":"AlphaFold structure","note":"137 patient mutations","w":960,"h":652}]},{"heading":"MRAS","legend":[{"label":"Distance","color":"#000000"},{"label":"Trametinib-DMSO-Z ABE","color":"#75E6AE"},{"label":"cBioPortal","color":"#888888"}],"figures":[{"src":"figures/cbioportal/MRAS-AlphaFold.html","title":"AlphaFold structure","note":"33 patient mutations","w":960,"h":652}]},{"heading":"ARAF","legend":null,"figures":[{"src":"figures/cbioportal/ARAF-AlphaFold.html","title":"AlphaFold structure","note":"131 patient mutations","w":960,"h":652}]},{"heading":"RAF1","legend":null,"figures":[{"src":"figures/cbioportal/RAF1-AlphaFold.html","title":"AlphaFold structure","note":"111 patient mutations","w":960,"h":652}]},{"heading":"MAP2K2","legend":null,"figures":[{"src":"figures/cbioportal/MAP2K2-AlphaFold.html","title":"AlphaFold structure","note":"75 patient mutations","w":960,"h":652}]},{"heading":"MAPK3","legend":null,"figures":[{"src":"figures/cbioportal/MAPK3-AlphaFold.html","title":"AlphaFold structure","note":"48 patient mutations","w":960,"h":652}]}]},{"slug":"splice-heatmaps","title":"Splice Heatmaps","blurb":"Mean Z-score per gene and condition for the essential-splice-site guides, i.e. the phenotype of ablating each node. Each panel is drawn across the whole pathway and across the RAF paralogs alone.","minWidth":460,"columns":null,"count":10,"segments":[{"heading":"Pathway","legend":null,"figures":[{"src":"figures/splice-heatmaps/ABE-DMSO-norm.html","title":"ABE, drug vs DMSO","note":"","w":768,"h":422},{"src":"figures/splice-heatmaps/CBE-DMSO-norm.html","title":"CBE, drug vs DMSO","note":"","w":768,"h":422},{"src":"figures/splice-heatmaps/ABE-Day0-norm.html","title":"ABE, drug vs Day 0","note":"","w":768,"h":422},{"src":"figures/splice-heatmaps/CBE-Day0-norm.html","title":"CBE, drug vs Day 0","note":"","w":768,"h":422},{"src":"figures/splice-heatmaps/pooled-Day0-norm.html","title":"Both editors, drug vs Day 0","note":"","w":768,"h":422}]},{"heading":"RAF paralogs","legend":null,"figures":[{"src":"figures/splice-heatmaps/ABE-DMSO-norm-RAF.html","title":"ABE, drug vs DMSO","note":"","w":768,"h":211},{"src":"figures/splice-heatmaps/CBE-DMSO-norm-RAF.html","title":"CBE, drug vs DMSO","note":"","w":768,"h":211},{"src":"figures/splice-heatmaps/ABE-Day0-norm-RAF.html","title":"ABE, drug vs Day 0","note":"","w":768,"h":211},{"src":"figures/splice-heatmaps/CBE-Day0-norm-RAF.html","title":"CBE, drug vs Day 0","note":"","w":768,"h":211},{"src":"figures/splice-heatmaps/pooled-Day0-norm-RAF.html","title":"Both editors, drug vs Day 0","note":"","w":768,"h":211}]}]},{"slug":"sankey","title":"Sankey","blurb":"Where each inhibitor’s validated resistance hits fall in the pathway. Grey links are on-target, pink downstream, blue upstream.","minWidth":460,"columns":null,"count":1,"segments":[{"heading":null,"legend":null,"figures":[{"src":"figures/sankey/validated-hits.html","title":"Validated resistance hits, inhibitor to gene","note":"grey on-target, pink downstream, blue upstream","w":760,"h":620}]}]},{"slug":"trajectory","title":"GMM Trajectory","blurb":"Guides clustered on their inhibitor-response profiles. Each clustered heatmap is blocked by cluster and carries a gene bar per guide; the validation screen additionally gets a minimum-spanning-tree pseudotime through the mixture components.","minWidth":460,"columns":null,"count":13,"segments":[{"heading":"Validation screen","legend":null,"figures":[{"src":"figures/trajectory/Validation-heatmap.html","title":"Clustered heatmap","note":"523 guides in 14 clusters","w":1382,"h":1228},{"src":"figures/trajectory/Validation-scatter-cluster.html","title":"PCA projection, coloured by cluster","note":"BIC 11533 · PC1 49.3%","w":680,"h":566},{"src":"figures/trajectory/Validation-scatter-pseudotime.html","title":"PCA projection, coloured by pseudotime","note":"BIC 11533 · PC1 49.3%","w":680,"h":566}]},{"heading":"MEKi screen","legend":null,"figures":[{"src":"figures/trajectory/MEKi-heatmap.html","title":"Clustered heatmap","note":"100 guides in 10 clusters","w":1382,"h":768},{"src":"figures/trajectory/MEKi-scatter-cluster.html","title":"PCA projection, coloured by cluster","note":"BIC 3586 · PC1 52.0%","w":680,"h":566},{"src":"figures/trajectory/MEKi-scatter-pseudotime.html","title":"PCA projection, coloured by pseudotime","note":"BIC 3586 · PC1 52.0%","w":680,"h":566}]},{"heading":"Validation trajectory branches","legend":null,"figures":[{"src":"figures/trajectory/Validation-heatmap-Traj_13to2to1to7to11.html","title":"Clusters 1 - 2 - 3 - 5 - 10","note":"141 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_13to2to1to6.html","title":"Clusters 1 - 2 - 3 - 6","note":"125 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_13to2to1to4.html","title":"Clusters 1 - 2 - 3 - 4","note":"198 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_4to9to5.html","title":"Clusters 4 - 8 - 12","note":"112 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_4to8to10to0.html","title":"Clusters 4 - 7 - 9 - 14","note":"220 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_4to8to10to3.html","title":"Clusters 4 - 7 - 9 - 13","note":"284 guides","w":1382,"h":614},{"src":"figures/trajectory/Validation-heatmap-Traj_13to2to1to6to7to11to4to8to10to9to5to0to12to3.html","title":"Full trajectory path","note":"523 guides","w":1382,"h":1228}]}]},{"slug":"lof-vs-dms","title":"Hyperactivation vs DMS","blurb":"Guides that hyperactivate the pathway, compared against published deep mutational scanning data for PTPN11, KRAS and MAPK1.","minWidth":460,"columns":null,"count":8,"segments":[{"heading":"Correlation","legend":null,"figures":[{"src":"figures/lof-vs-dms/all-genes-correlation.html","title":"All genes","note":"","w":453,"h":302},{"src":"figures/lof-vs-dms/PTPN11-correlation.html","title":"PTPN11","note":"","w":453,"h":302},{"src":"figures/lof-vs-dms/KRAS-correlation.html","title":"KRAS","note":"","w":453,"h":302},{"src":"figures/lof-vs-dms/MAPK1-LOF-ERK-correlation.html","title":"ERK2 (LOF-ERK screen)","note":"","w":453,"h":302}]},{"heading":"Hit distribution","legend":null,"figures":[{"src":"figures/lof-vs-dms/all-hit-boxplot-jitterbox.html","title":"All genes (jitterbox)","note":"","w":264,"h":264},{"src":"figures/lof-vs-dms/all-hit-boxplot-kde.html","title":"All genes (kde)","note":"","w":264,"h":264},{"src":"figures/lof-vs-dms/MAPK1-hit-boxplot-jitterbox.html","title":"ERK2 (LOF-ERK screen) (jitterbox)","note":"","w":264,"h":264},{"src":"figures/lof-vs-dms/MAPK1-hit-boxplot-kde.html","title":"ERK2 (LOF-ERK screen) (kde)","note":"","w":264,"h":264}]}]}],"screens":[{"screen":"gof","editor":"ABE","guides":15656,"genes":24,"conditions":11},{"screen":"gof","editor":"CBE","guides":15614,"genes":24,"conditions":11},{"screen":"lof","editor":"ABE","guides":14484,"genes":22,"conditions":2},{"screen":"lof","editor":"CBE","guides":14439,"genes":22,"conditions":2},{"screen":"meki","editor":"ABE","guides":7775,"genes":9,"conditions":19},{"screen":"meki","editor":"CBE","guides":7789,"genes":9,"conditions":19},{"screen":"valid","editor":"ABE","guides":872,"genes":24,"conditions":20},{"screen":"valid","editor":"CBE","guides":731,"genes":24,"conditions":11},{"screen":"lof_erk","editor":"ABE","guides":358,"genes":3,"conditions":2},{"screen":"lof_erk","editor":"CBE","guides":369,"genes":2,"conditions":2}],"total":246,"built":"2026-11-30"};
+</script>
+<script>
 (function () {
-  var button = document.getElementById('theme');
-  if (!button) return;
-  var order = ['auto', 'light', 'dark'];
+  "use strict";
 
-  function stored() {
-    try { return localStorage.getItem('mapk-theme') || 'auto'; } catch (e) { return 'auto'; }
-  }
-  function apply(mode) {
-    if (mode === 'auto') { delete document.documentElement.dataset.theme; }
-    else { document.documentElement.dataset.theme = mode; }
-    button.textContent = 'Theme: ' + mode;
-    try { localStorage.setItem('mapk-theme', mode); } catch (e) {}
-  }
+  var OVERVIEW = "overview";
+  var DEFAULT_HEIGHT = "480px";   // a figure whose size the manifest lacks
+  var MIN_HEIGHT = 280, MAX_HEIGHT = 560;
+  var GRID_GAP = 20;              // matches .figure-grid's gap
+  var NARROWEST = 300;            // a column in a fixed-count grid, at least
 
-  button.hidden = false;
-  apply(stored());
-  button.addEventListener('click', function () {
-    apply(order[(order.indexOf(stored()) + 1) % order.length]);
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  var navToggle = document.getElementById("nav-toggle");
+  var sidebar = document.getElementById("sidebar");
+  var titleBox = document.getElementById("category-title");
+  var descBox = document.getElementById("category-desc");
+  var container = document.getElementById("figures-container");
+  var main = document.getElementById("main-content");
+
+  document.getElementById("built").textContent = SITE.built;
+
+  // ---- light / dark -------------------------------------------------------
+  function setTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    toggle.textContent = mode === "dark" ? "Light mode" : "Dark mode";
+    try { localStorage.setItem("mapk-theme", mode); } catch (e) {}
+  }
+  var savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("mapk-theme")
+      || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch (e) {}
+  setTheme(savedTheme);
+  toggle.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
+
+  // ---- retractable figure list -------------------------------------------
+  // Each figure is a plotly plot sized to its container, and the container
+  // changes width when the list goes away, so every iframe is told to
+  // re-measure (plotly redraws on its own window's resize event).
+  function nudgeFigures() {
+    var frames = container.querySelectorAll("iframe");
+    Array.prototype.forEach.call(frames, function (frame) {
+      try {
+        frame.contentWindow.dispatchEvent(new Event("resize"));
+      } catch (e) {
+        // cross-origin (file://) or not loaded yet -- the iframe's own resize
+        // event fires when its box changes, which covers it
+      }
+    });
+  }
+  function setNav(state) {
+    var hidden = state === "hidden";
+    root.setAttribute("data-nav", hidden ? "hidden" : "shown");
+    navToggle.setAttribute("aria-expanded", hidden ? "false" : "true");
+    navToggle.title = (hidden ? "Show" : "Hide") + " the figure list";
+    try { localStorage.setItem("mapk-nav", hidden ? "hidden" : "shown"); } catch (e) {}
+    nudgeFigures();
+    window.setTimeout(nudgeFigures, 150);
+  }
+  var savedNav = "shown";
+  try { savedNav = localStorage.getItem("mapk-nav") || "shown"; } catch (e) {}
+  setNav(savedNav);
+  navToggle.addEventListener("click", function () {
+    setNav(root.getAttribute("data-nav") === "hidden" ? "shown" : "hidden");
+  });
+
+  // ---- building blocks ----------------------------------------------------
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function buildLegendBar(legend) {
+    var bar = el("div", "legend-bar");
+    legend.forEach(function (entry) {
+      var item = el("span", "legend-swatch");
+      var dot = el("span", "legend-dot");
+      dot.style.background = entry.color || "#999";
+      item.appendChild(dot);
+      item.appendChild(el("span", null, entry.label));
+      bar.appendChild(item);
+    });
+    return bar;
+  }
+
+  // Figures load lazily, as their cards approach the viewport, which is what
+  // keeps an analysis of sixty figures cheap to open. A figure that has been
+  // on screen and is then scrolled well away is unloaded again, and reloaded
+  // if the reader comes back, so a long scroll through a large analysis does
+  // not leave every plot it passed held in memory. Loading is left to the
+  // browser (loading="lazy") so that nothing depends on this observer to show
+  // a figure the first time.
+  var frameWatcher = null;
+  if ("IntersectionObserver" in window) {
+    frameWatcher = new IntersectionObserver(function (changes) {
+      changes.forEach(function (change) {
+        var frame = change.target;
+        if (change.isIntersecting) {
+          frame.dataset.seen = "1";
+          if (!frame.hasAttribute("src")) frame.src = frame.dataset.src;
+        } else if (frame.dataset.seen && frame.hasAttribute("src")) {
+          frame.removeAttribute("src");
+        }
+      });
+    }, { root: main, rootMargin: "600px 0px" });
+  }
+  function watchFrame(frame) {
+    frame.loading = "lazy";
+    frame.src = frame.dataset.src;
+    if (frameWatcher) frameWatcher.observe(frame);
+  }
+
+  // How many grid columns a figure takes: one for a figure about as wide as a
+  // column, two for a wide one (a 22-gene boxplot, a lollipop), the whole row
+  // for anything wider still. Keeps a wide figure from being squeezed into a
+  // narrow card and its axis labels from colliding.
+  function columnSpan(fig, minWidth) {
+    if (!fig.w) return 1;
+    var span = Math.round(fig.w / (minWidth * 1.25));
+    return span >= 3 ? "full" : Math.max(1, span);
+  }
+
+  function buildFigureGrid(section, segment) {
+    var grid = el("div", "figure-grid");
+    if (section.columns) {
+      // A set number per row: each column is at least an Nth of the row (less
+      // the gaps), so exactly N fit, and never narrower than NARROWEST, so a
+      // small window drops to fewer per row instead of crushing the figures.
+      var gaps = (section.columns - 1) * GRID_GAP;
+      grid.style.gridTemplateColumns =
+        "repeat(auto-fill, minmax(max(" + NARROWEST + "px, calc((100% - " + gaps +
+        "px) / " + section.columns + ")), 1fr))";
+    } else {
+      grid.style.gridTemplateColumns =
+        "repeat(auto-fill, minmax(min(" + section.minWidth + "px, 100%), 1fr))";
+    }
+
+    segment.figures.forEach(function (fig) {
+      var card = el("div", "figure-card");
+      var span = section.columns ? 1 : columnSpan(fig, section.minWidth);
+      if (span === "full") card.style.gridColumn = "1 / -1";
+      else if (span > 1) card.style.gridColumn = "span " + span;
+
+      var title = el("div", "figure-title");
+      title.appendChild(el("span", "name", fig.title));
+      var note = el("span", "note", fig.note || "");
+      if (fig.note) note.title = fig.note;
+      title.appendChild(note);
+      var open = el("a", null, "Open");
+      open.href = fig.src;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.title = "Open this figure on its own, with its legend";
+      title.appendChild(open);
+      card.appendChild(title);
+
+      var wrap = el("div", "figure-frame-wrap");
+      if (fig.w && fig.h) {
+        // The card takes the figure's own proportions, so it fills the card
+        // exactly at any column width -- within limits: a short, wide figure
+        // (a distance histogram) is not squeezed below a readable height in a
+        // narrow column, and a narrow, tall one (a two-box boxplot) does not
+        // tower over its neighbours. A figure designed taller than the upper
+        // limit, such as a clustered heatmap, keeps its designed height.
+        wrap.style.aspectRatio = fig.w + " / " + fig.h;
+        wrap.style.minHeight = MIN_HEIGHT + "px";
+        wrap.style.maxHeight = Math.max(MAX_HEIGHT, fig.h) + "px";
+      } else {
+        wrap.style.height = DEFAULT_HEIGHT;
+      }
+
+      var frame = el("iframe", "figure-frame");
+      frame.title = fig.title;
+      // #nolegend is read by the figure's own page script (see
+      // code/interactive.py), which drops its inline legend: the shared bar
+      // above the block is the legend for these.
+      frame.dataset.src = fig.src + (segment.legend ? "#nolegend" : "");
+      watchFrame(frame);
+      wrap.appendChild(frame);
+      card.appendChild(wrap);
+      grid.appendChild(card);
+    });
+    return grid;
+  }
+
+  function clearFigures() {
+    if (frameWatcher) frameWatcher.disconnect();
+    container.innerHTML = "";
+  }
+
+  function renderSection(section) {
+    titleBox.textContent = section.title;
+    descBox.textContent = section.blurb || "";
+    clearFigures();
+    if (!section.segments.length) {
+      container.appendChild(el("div", null, "No figures found.")).id = "empty-state";
+      return;
+    }
+    section.segments.forEach(function (segment) {
+      var block = el("div", "segment-block");
+      if (segment.heading) {
+        var heading = el("h3", "segment-heading", segment.heading);
+        heading.appendChild(el("span", "nav-count", "(" + segment.figures.length + ")"));
+        block.appendChild(heading);
+      }
+      if (segment.legend) block.appendChild(buildLegendBar(segment.legend));
+      block.appendChild(buildFigureGrid(section, segment));
+      container.appendChild(block);
+    });
+  }
+
+  function renderOverview() {
+    titleBox.textContent = "Overview";
+    descBox.textContent = "";
+    clearFigures();
+    var box = el("div", "overview");
+    box.appendChild(el("p", null,
+      "Interactive versions of the manuscript's screen figures: " + SITE.total +
+      " figures across " + SITE.sections.length + " analyses. Pick an analysis " +
+      "from the list on the left; hover any point for its guide and score, drag " +
+      "to zoom, double-click to reset."));
+
+    var cards = el("ul", "cards");
+    SITE.sections.forEach(function (section) {
+      var item = el("li");
+      var button = el("button");
+      button.type = "button";
+      button.appendChild(el("strong", null, section.title));
+      button.appendChild(el("span", null, section.count + (section.count === 1 ? " figure" : " figures")));
+      button.addEventListener("click", function () { select(section.slug); });
+      item.appendChild(button);
+      cards.appendChild(item);
+    });
+    box.appendChild(cards);
+
+    if (SITE.screens.length) {
+      var table = el("table");
+      var head = el("tr");
+      [["Screen", ""], ["Editor", ""], ["Guides", "num"], ["Genes", "num"], ["Conditions", "num"]]
+        .forEach(function (h) { head.appendChild(el("th", h[1], h[0])); });
+      table.appendChild(head);
+      SITE.screens.forEach(function (row) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, row.screen));
+        tr.appendChild(el("td", null, row.editor));
+        tr.appendChild(el("td", "num", row.guides.toLocaleString()));
+        tr.appendChild(el("td", "num", row.genes));
+        tr.appendChild(el("td", "num", row.conditions));
+        table.appendChild(tr);
+      });
+      box.appendChild(table);
+    }
+    container.appendChild(box);
+  }
+
+  // ---- navigation ---------------------------------------------------------
+  var bySlug = {};
+  SITE.sections.forEach(function (section) { bySlug[section.slug] = section; });
+
+  function select(slug, fromHash) {
+    if (slug !== OVERVIEW && !bySlug[slug]) slug = OVERVIEW;
+    Array.prototype.forEach.call(sidebar.querySelectorAll(".nav-item"), function (btn) {
+      btn.classList.toggle("active", btn.dataset.slug === slug);
+    });
+    if (slug === OVERVIEW) renderOverview(); else renderSection(bySlug[slug]);
+    main.scrollTop = 0;
+    // The address carries the analysis, so a link to one can be shared and the
+    // back button steps between them.
+    if (!fromHash) {
+      try { history.pushState(null, "", "#" + slug); } catch (e) { location.hash = slug; }
+    }
+  }
+
+  function navButton(slug, label, count) {
+    var btn = el("button", "nav-item", label + " ");
+    btn.type = "button";
+    btn.dataset.slug = slug;
+    if (count !== undefined) btn.appendChild(el("span", "nav-count", "(" + count + ")"));
+    btn.addEventListener("click", function () { select(slug); });
+    sidebar.appendChild(btn);
+  }
+
+  navButton(OVERVIEW, "Overview");
+  sidebar.appendChild(el("hr", "nav-rule"));
+  SITE.sections.forEach(function (section) {
+    navButton(section.slug, section.title, section.count);
+  });
+
+  function fromAddress() {
+    select(decodeURIComponent(location.hash.replace(/^#/, "")) || OVERVIEW, true);
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
+  fromAddress();
 })();
 </script>
 </body>

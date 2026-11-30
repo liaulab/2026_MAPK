@@ -91,12 +91,16 @@ OUT_TRAJECTORY = OUTPUTS_DIR / "08-GMM-Trajectory"
 OUT_DMS = OUTPUTS_DIR / "09-LOF-vs-DMS"
 OUT_LOLLIPOP = OUTPUTS_DIR / "10-cBioPortal-Lollipops"
 OUT_BOXPLOT = OUTPUTS_DIR / "11-Boxplots"
+# 12 and 13 belong to MAPK_LibraryDesign.ipynb and MAPK_Other.ipynb.
+OUT_REPLICATES = OUTPUTS_DIR / "14-Replicate-Correlations"
+OUT_HIT_COUNTS = OUTPUTS_DIR / "15-Hyperactivation-vs-Dropout"
 OUT_SUMMARIES = OUTPUTS_DIR / "00-Summaries"
 
 ALL_OUTPUT_DIRS = [
     OUT_SUMMARIES, OUT_SCATTER, OUT_SCATTER_COMBINED, OUT_GOF_VS_VALID,
     OUT_POCKET_PDB, OUT_POCKET_AF, OUT_SPLICE_HEATMAP, OUT_SANKEY,
     OUT_TRAJECTORY, OUT_DMS, OUT_LOLLIPOP, OUT_BOXPLOT,
+    OUT_REPLICATES, OUT_HIT_COUNTS,
 ]
 
 
@@ -396,6 +400,99 @@ INHIBITOR_LABELS = {
 }
 
 # ---------------------------------------------------------------------------
+# REPLICATE-LEVEL COLUMNS
+# ---------------------------------------------------------------------------
+# Every screen sheet carries one ``_LFC`` column per sequenced sample: the
+# Day-0 library and three replicates of each condition. These are be_scan's
+# log2 normalized read counts (its ``_LFC`` naming), not yet fold changes, so
+# the replicate figures subtract the Day-0 column to get each replicate's
+# log2 fold change against the starting library.
+#
+# Column names are not uniform across sheets ('RAFi1_LFC' beside
+# 'SHP2i 1_LFC', 'Dox-15' on the CBE LOF sheet, 'panRAFi' in validation), so
+# each condition is spelled out as a template rather than parsed. ``{rep}`` is
+# the replicate number and ``{editor}`` the editor; an entry that differs
+# between editors is a dict keyed by editor.
+
+REPLICATES = [1, 2, 3]
+
+# Replicate pairs drawn: replicate 1 against each of the other two.
+REPLICATE_PAIRS = [(1, 2), (1, 3)]
+
+REPLICATE_DAY0_COLUMNS = {
+    'gof': 'Day 0_LFC',
+    'lof': 'Day 0_LFC',
+    'meki': 'Day 0_LFC',
+    'valid': 'Day0_LFC',
+    'lof_erk': 'Day0-{editor}_LFC',
+}
+
+# screen -> {condition label: column template}, in figure order.
+REPLICATE_CONDITIONS = {
+    # DMSO is the dropout arm; the five inhibitors are the resistance arms.
+    'gof': {
+        'DMSO': 'DMSO {rep}_LFC',
+        'SHP2i': 'SHP2i {rep}_LFC',
+        'KRASi': 'KRASi {rep}_LFC',
+        'RAFi': 'RAFi{rep}_LFC',
+        'Trametinib': 'Trametinib {rep}_LFC',
+        'ERKi': 'ERKi{rep}_LFC',
+    },
+    # Dox is the hyperactivation arm, UT its untreated counterpart.
+    'lof': {
+        'UT': 'UT {rep}_LFC',
+        'Dox': {'ABE': 'Dox {rep}_LFC', 'CBE': 'Dox-15 {rep}_LFC'},
+    },
+    'meki': {
+        name: f'{name} {{rep}}_LFC' for name in [
+            'DMSO', 'Trametinib', 'Trametiglue', 'GDC0623', 'Avutametinib',
+            'Selumetinib', 'Mirdametinib', 'MAP855', 'Cobimetinib',
+            'APS_Adagrasib',
+        ]
+    },
+    'valid': {
+        'DMSO': 'DMSO Day18 {rep}_LFC',
+        'SHP2i': 'SHP2i Day18 {rep}_LFC',
+        'KRASi': 'KRASi Day18 {rep}_LFC',
+        'RAFi': 'panRAFi Day18 {rep}_LFC',
+        'Trametinib': 'Trametinib Day18 {rep}_LFC',
+        'ERKi': 'ERKi Day18 {rep}_LFC',
+    },
+    # Day 14 only: Day 10 was sequenced as a single replicate.
+    'lof_erk': {
+        'UT': 'Day14-{editor} -Dox {rep}_LFC',
+        'Dox': 'Day14-{editor} +Dox {rep}_LFC',
+    },
+}
+
+REPLICATE_SCREEN_LABELS = {
+    'gof': 'GOF', 'lof': 'LOF', 'meki': 'MEKi',
+    'valid': 'Validation', 'lof_erk': 'LOF-ERK',
+}
+
+# What each arm reads out, for figure captions.
+REPLICATE_CONDITION_NOTES = {
+    ('gof', 'DMSO'): 'dropout',
+    ('lof', 'Dox'): 'hyperactivation',
+    ('lof_erk', 'Dox'): 'hyperactivation',
+}
+
+# Category each guide is colored by in the replicate figures: its mutation
+# type, with the splice-acceptor and splice-donor classes pooled as 'Splice',
+# and the two control classes under the names below. The palette itself is
+# defined in the notebook, beside the figures that use it.
+REPLICATE_CONTROL_LABELS = {
+    'Control': 'NT Control',
+    'Essential splice site': 'Essential',
+}
+REPLICATE_SPLICE_LABEL = 'Splice'
+
+# Guides inside +/- this log2 fold change in both replicates are drawn faint.
+REPLICATE_LFC_THRESHOLD = 1.0
+
+REPLICATE_FIGSIZE = (4 * (1 / 2.54), 4 * (1 / 2.54))
+
+# ---------------------------------------------------------------------------
 # PER-GENE BOXPLOTS
 # ---------------------------------------------------------------------------
 # One boxplot per screen, editor and condition, showing the Z-score
@@ -480,6 +577,14 @@ POCKET_DISTANCE_CUTOFF = 4.0     # angstroms
 GUIDE_POSITION_WINDOW = 1        # residues either side of a hit position
 SANKEY_VALID_CUTOFF = 1.0
 SANKEY_MIN_HIT_COUNT = 2
+
+# Hyperactivation-versus-dropout hit counts. A guide is a hyperactivation hit
+# when it enriches under dox in the LOF screen, and a dropout hit when it
+# depletes in the untreated (DMSO) arm of the GOF screen.
+HYPERACTIVATION_HIT_CUTOFF = 3.0
+DROPOUT_HIT_CUTOFF = -3.0
+HYPERACTIVATION_COLUMN = 'Dox-UT-Z'
+DROPOUT_COLUMN = 'DMSO-Day0-Z'
 
 # ---------------------------------------------------------------------------
 # CONDITION PALETTES (combined scatterplots)

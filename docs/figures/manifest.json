@@ -4,7 +4,30 @@
   "group": "SHC1",
   "title": "GOF \u00b7 all conditions",
   "caption": "12978 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-SHC1.html"
  },
  {
@@ -12,7 +35,34 @@
   "group": "GRB2",
   "title": "GOF \u00b7 all conditions",
   "caption": "3576 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-GRB2.html"
  },
  {
@@ -20,7 +70,34 @@
   "group": "PTPN11",
   "title": "GOF \u00b7 all conditions",
   "caption": "9162 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-PTPN11.html"
  },
  {
@@ -28,7 +105,34 @@
   "group": "KRAS",
   "title": "GOF \u00b7 all conditions",
   "caption": "2382 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-KRAS.html"
  },
  {
@@ -36,7 +140,34 @@
   "group": "NRAS",
   "title": "GOF \u00b7 all conditions",
   "caption": "2904 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-NRAS.html"
  },
  {
@@ -44,7 +175,26 @@
   "group": "HRAS",
   "title": "GOF \u00b7 all conditions",
   "caption": "3804 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-HRAS.html"
  },
  {
@@ -52,7 +202,34 @@
   "group": "MRAS",
   "title": "GOF \u00b7 all conditions",
   "caption": "3990 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-MRAS.html"
  },
  {
@@ -60,7 +237,34 @@
   "group": "PPP1CA",
   "title": "GOF \u00b7 all conditions",
   "caption": "6912 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-PPP1CA.html"
  },
  {
@@ -68,7 +272,34 @@
   "group": "PPP1CB",
   "title": "GOF \u00b7 all conditions",
   "caption": "4578 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-PPP1CB.html"
  },
  {
@@ -76,7 +307,34 @@
   "group": "PPP1CC",
   "title": "GOF \u00b7 all conditions",
   "caption": "4770 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-PPP1CC.html"
  },
  {
@@ -84,7 +342,34 @@
   "group": "SHOC2",
   "title": "GOF \u00b7 all conditions",
   "caption": "8292 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-SHOC2.html"
  },
  {
@@ -92,7 +377,34 @@
   "group": "ARAF",
   "title": "GOF \u00b7 all conditions",
   "caption": "13014 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-ARAF.html"
  },
  {
@@ -100,7 +412,34 @@
   "group": "BRAF",
   "title": "GOF \u00b7 all conditions",
   "caption": "11742 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-BRAF.html"
  },
  {
@@ -108,7 +447,34 @@
   "group": "RAF1",
   "title": "GOF \u00b7 all conditions",
   "caption": "10770 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-RAF1.html"
  },
  {
@@ -116,7 +482,34 @@
   "group": "KSR1",
   "title": "GOF \u00b7 all conditions",
   "caption": "19806 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-KSR1.html"
  },
  {
@@ -124,7 +517,34 @@
   "group": "KSR2",
   "title": "GOF \u00b7 all conditions",
   "caption": "19092 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-KSR2.html"
  },
  {
@@ -132,7 +552,34 @@
   "group": "MAP2K1",
   "title": "GOF \u00b7 all conditions",
   "caption": "7236 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-MAP2K1.html"
  },
  {
@@ -140,7 +587,34 @@
   "group": "MAP2K2",
   "title": "GOF \u00b7 all conditions",
   "caption": "8766 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-MAP2K2.html"
  },
  {
@@ -148,7 +622,34 @@
   "group": "DUSP4",
   "title": "GOF \u00b7 all conditions",
   "caption": "8976 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-DUSP4.html"
  },
  {
@@ -156,7 +657,34 @@
   "group": "DUSP6",
   "title": "GOF \u00b7 all conditions",
   "caption": "7380 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-DUSP6.html"
  },
  {
@@ -164,7 +692,34 @@
   "group": "MAPK1",
   "title": "GOF \u00b7 all conditions",
   "caption": "5826 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-MAPK1.html"
  },
  {
@@ -172,7 +727,34 @@
   "group": "MAPK3",
   "title": "GOF \u00b7 all conditions",
   "caption": "8058 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "ERKi-DMSO-Z",
+    "color": "#e9b5b5"
+   },
+   {
+    "label": "KRASi-DMSO-Z",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "RAFi-DMSO-Z",
+    "color": "#e69f75"
+   },
+   {
+    "label": "SHP2i-DMSO-Z",
+    "color": "#7584e6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-gof/GOF-MAPK3.html"
  },
  {
@@ -180,7 +762,50 @@
   "group": "ARAF",
   "title": "MEKi \u00b7 all conditions",
   "caption": "21610 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-ARAF.html"
  },
  {
@@ -188,7 +813,50 @@
   "group": "BRAF",
   "title": "MEKi \u00b7 all conditions",
   "caption": "19410 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-BRAF.html"
  },
  {
@@ -196,7 +864,50 @@
   "group": "RAF1",
   "title": "MEKi \u00b7 all conditions",
   "caption": "17830 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-RAF1.html"
  },
  {
@@ -204,7 +915,50 @@
   "group": "KSR1",
   "title": "MEKi \u00b7 all conditions",
   "caption": "32870 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-KSR1.html"
  },
  {
@@ -212,7 +966,50 @@
   "group": "KSR2",
   "title": "MEKi \u00b7 all conditions",
   "caption": "31760 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-KSR2.html"
  },
  {
@@ -220,7 +1017,50 @@
   "group": "MAP2K1",
   "title": "MEKi \u00b7 all conditions",
   "caption": "12030 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-MAP2K1.html"
  },
  {
@@ -228,7 +1068,50 @@
   "group": "MAP2K2",
   "title": "MEKi \u00b7 all conditions",
   "caption": "14490 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "APS_Adagrasib-DMSO-Z",
+    "color": "#779374"
+   },
+   {
+    "label": "Avutametinib-DMSO-Z",
+    "color": "#a4cba0"
+   },
+   {
+    "label": "Cobimetinib-DMSO-Z",
+    "color": "#488e6b"
+   },
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "GDC0623-DMSO-Z",
+    "color": "#66c897"
+   },
+   {
+    "label": "MAP855-DMSO-Z",
+    "color": "#8eaf8a"
+   },
+   {
+    "label": "Mirdametinib-DMSO-Z",
+    "color": "#57aa80"
+   },
+   {
+    "label": "Selumetinib-DMSO-Z",
+    "color": "#396f54"
+   },
+   {
+    "label": "Trametiglue-DMSO-Z",
+    "color": "#bbe8b7"
+   },
+   {
+    "label": "Trametinib-DMSO-Z",
+    "color": "#75e6ae"
+   }
+  ],
   "path": "figures/scatterplots-meki/MEKi-MAP2K2.html"
  },
  {
@@ -236,7 +1119,18 @@
   "group": "SHC1",
   "title": "LOF \u00b7 all conditions",
   "caption": "4326 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-SHC1.html"
  },
  {
@@ -244,7 +1138,18 @@
   "group": "GRB2",
   "title": "LOF \u00b7 all conditions",
   "caption": "1192 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-GRB2.html"
  },
  {
@@ -252,7 +1157,18 @@
   "group": "PTPN11",
   "title": "LOF \u00b7 all conditions",
   "caption": "3054 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-PTPN11.html"
  },
  {
@@ -260,7 +1176,18 @@
   "group": "KRAS",
   "title": "LOF \u00b7 all conditions",
   "caption": "794 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-KRAS.html"
  },
  {
@@ -268,7 +1195,18 @@
   "group": "NRAS",
   "title": "LOF \u00b7 all conditions",
   "caption": "966 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-NRAS.html"
  },
  {
@@ -276,7 +1214,14 @@
   "group": "HRAS",
   "title": "LOF \u00b7 all conditions",
   "caption": "1269 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-HRAS.html"
  },
  {
@@ -284,7 +1229,18 @@
   "group": "MRAS",
   "title": "LOF \u00b7 all conditions",
   "caption": "1330 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-MRAS.html"
  },
  {
@@ -292,7 +1248,18 @@
   "group": "PPP1CA",
   "title": "LOF \u00b7 all conditions",
   "caption": "2304 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-PPP1CA.html"
  },
  {
@@ -300,7 +1267,18 @@
   "group": "PPP1CB",
   "title": "LOF \u00b7 all conditions",
   "caption": "1525 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-PPP1CB.html"
  },
  {
@@ -308,7 +1286,18 @@
   "group": "PPP1CC",
   "title": "LOF \u00b7 all conditions",
   "caption": "1591 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-PPP1CC.html"
  },
  {
@@ -316,7 +1305,18 @@
   "group": "SHOC2",
   "title": "LOF \u00b7 all conditions",
   "caption": "2764 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-SHOC2.html"
  },
  {
@@ -324,7 +1324,18 @@
   "group": "ARAF",
   "title": "LOF \u00b7 all conditions",
   "caption": "4337 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-ARAF.html"
  },
  {
@@ -332,7 +1343,18 @@
   "group": "BRAF",
   "title": "LOF \u00b7 all conditions",
   "caption": "3911 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-BRAF.html"
  },
  {
@@ -340,7 +1362,18 @@
   "group": "RAF1",
   "title": "LOF \u00b7 all conditions",
   "caption": "3590 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-RAF1.html"
  },
  {
@@ -348,7 +1381,18 @@
   "group": "KSR1",
   "title": "LOF \u00b7 all conditions",
   "caption": "6595 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-KSR1.html"
  },
  {
@@ -356,7 +1400,18 @@
   "group": "KSR2",
   "title": "LOF \u00b7 all conditions",
   "caption": "6361 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-KSR2.html"
  },
  {
@@ -364,7 +1419,18 @@
   "group": "MAP2K1",
   "title": "LOF \u00b7 all conditions",
   "caption": "2415 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-MAP2K1.html"
  },
  {
@@ -372,7 +1438,18 @@
   "group": "MAP2K2",
   "title": "LOF \u00b7 all conditions",
   "caption": "2915 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-MAP2K2.html"
  },
  {
@@ -380,7 +1457,18 @@
   "group": "DUSP4",
   "title": "LOF \u00b7 all conditions",
   "caption": "2993 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-DUSP4.html"
  },
  {
@@ -388,7 +1476,18 @@
   "group": "DUSP6",
   "title": "LOF \u00b7 all conditions",
   "caption": "2459 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   },
+   {
+    "label": "Dox-UT-Z",
+    "color": "#722f37"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-DUSP6.html"
  },
  {
@@ -396,7 +1495,14 @@
   "group": "MAPK1",
   "title": "LOF \u00b7 all conditions",
   "caption": "971 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-MAPK1.html"
  },
  {
@@ -404,7 +1510,14 @@
   "group": "MAPK3",
   "title": "LOF \u00b7 all conditions",
   "caption": "1343 points",
+  "width": 680,
   "height": 442,
+  "legend": [
+   {
+    "label": "DMSO-Day0-Z",
+    "color": "#a9a9a9"
+   }
+  ],
   "path": "figures/scatterplots-lof/LOF-MAPK3.html"
  },
  {
@@ -412,7 +1525,22 @@
   "group": "Overview",
   "title": "Hits by pocket class",
   "caption": "",
+  "width": 453,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/pocket-pdb/Co-crystal-stacked-bar.html"
  },
  {
@@ -420,7 +1548,26 @@
   "group": "Overview",
   "title": "Hits including off-node (broken axis)",
   "caption": "",
+  "width": 453,
   "height": 272,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "Outside Node",
+    "color": "#D6D6D6"
+   }
+  ],
   "path": "figures/pocket-pdb/Co-crystal-broken-bar.html"
  },
  {
@@ -428,7 +1575,18 @@
   "group": "PTPN11 7JVM",
   "title": "Distance to ligand",
   "caption": "Batoprotafib - SHP2i-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/PTPN11-7JVM-distance-histogram.html"
  },
  {
@@ -436,7 +1594,9 @@
   "group": "PTPN11 7JVM",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-pdb/PTPN11-7JVM-boxplot.html"
  },
  {
@@ -444,7 +1604,30 @@
   "group": "PTPN11 7JVM",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/PTPN11-7JVM-ABE-pie.html"
  },
  {
@@ -452,7 +1635,30 @@
   "group": "PTPN11 7JVM",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/PTPN11-7JVM-CBE-pie.html"
  },
  {
@@ -460,7 +1666,18 @@
   "group": "KRAS 6UT0",
   "title": "Distance to ligand",
   "caption": "Adagrasib - KRASi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/KRAS-6UT0-distance-histogram.html"
  },
  {
@@ -468,7 +1685,9 @@
   "group": "KRAS 6UT0",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-pdb/KRAS-6UT0-boxplot.html"
  },
  {
@@ -476,7 +1695,30 @@
   "group": "KRAS 6UT0",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/KRAS-6UT0-ABE-pie.html"
  },
  {
@@ -484,7 +1726,30 @@
   "group": "KRAS 6UT0",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/KRAS-6UT0-CBE-pie.html"
  },
  {
@@ -492,7 +1757,18 @@
   "group": "BRAF 5C9C",
   "title": "Distance to ligand",
   "caption": "LY3009120 - RAFi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/BRAF-5C9C-distance-histogram.html"
  },
  {
@@ -500,7 +1776,9 @@
   "group": "BRAF 5C9C",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-pdb/BRAF-5C9C-boxplot.html"
  },
  {
@@ -508,7 +1786,30 @@
   "group": "BRAF 5C9C",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/BRAF-5C9C-ABE-pie.html"
  },
  {
@@ -516,7 +1817,30 @@
   "group": "BRAF 5C9C",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/BRAF-5C9C-CBE-pie.html"
  },
  {
@@ -524,7 +1848,18 @@
   "group": "MAP2K1 7JUR",
   "title": "Distance to ligand",
   "caption": "Trametinib - Trametinib-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAP2K1-7JUR-distance-histogram.html"
  },
  {
@@ -532,7 +1867,9 @@
   "group": "MAP2K1 7JUR",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-pdb/MAP2K1-7JUR-boxplot.html"
  },
  {
@@ -540,7 +1877,30 @@
   "group": "MAP2K1 7JUR",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAP2K1-7JUR-ABE-pie.html"
  },
  {
@@ -548,7 +1908,30 @@
   "group": "MAP2K1 7JUR",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAP2K1-7JUR-CBE-pie.html"
  },
  {
@@ -556,7 +1939,18 @@
   "group": "MAPK1 6RQ4",
   "title": "Distance to ligand",
   "caption": "Temuterkib - ERKi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAPK1-6RQ4-distance-histogram.html"
  },
  {
@@ -564,7 +1958,9 @@
   "group": "MAPK1 6RQ4",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-pdb/MAPK1-6RQ4-boxplot.html"
  },
  {
@@ -572,7 +1968,30 @@
   "group": "MAPK1 6RQ4",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAPK1-6RQ4-ABE-pie.html"
  },
  {
@@ -580,7 +1999,30 @@
   "group": "MAPK1 6RQ4",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#f7c297"
+   },
+   {
+    "label": "Outside Pocket",
+    "color": "#ffecb8"
+   },
+   {
+    "label": "Unresolved",
+    "color": "#888888"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-pdb/MAPK1-6RQ4-CBE-pie.html"
  },
  {
@@ -588,7 +2030,18 @@
   "group": "Overview",
   "title": "Hits by pocket class",
   "caption": "",
+  "width": 907,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   }
+  ],
   "path": "figures/pocket-alphafold/AlphaFold-stacked-bar.html"
  },
  {
@@ -596,7 +2049,22 @@
   "group": "Overview",
   "title": "Hits including off-node (broken axis)",
   "caption": "",
+  "width": 907,
   "height": 272,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Outside Node",
+    "color": "#D6D6D6"
+   }
+  ],
   "path": "figures/pocket-alphafold/AlphaFold-broken-bar.html"
  },
  {
@@ -604,7 +2072,18 @@
   "group": "PTPN11 PTPN11-AF",
   "title": "Distance to ligand",
   "caption": "Batoprotafib - SHP2i-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/PTPN11-PTPN11-AF-distance-histogram.html"
  },
  {
@@ -612,7 +2091,9 @@
   "group": "PTPN11 PTPN11-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/PTPN11-PTPN11-AF-boxplot.html"
  },
  {
@@ -620,7 +2101,26 @@
   "group": "PTPN11 PTPN11-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/PTPN11-PTPN11-AF-ABE-pie.html"
  },
  {
@@ -628,7 +2128,26 @@
   "group": "PTPN11 PTPN11-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/PTPN11-PTPN11-AF-CBE-pie.html"
  },
  {
@@ -636,7 +2155,18 @@
   "group": "KRAS KRAS-AF",
   "title": "Distance to ligand",
   "caption": "Adagrasib - KRASi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/KRAS-KRAS-AF-distance-histogram.html"
  },
  {
@@ -644,7 +2174,9 @@
   "group": "KRAS KRAS-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/KRAS-KRAS-AF-boxplot.html"
  },
  {
@@ -652,7 +2184,26 @@
   "group": "KRAS KRAS-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/KRAS-KRAS-AF-ABE-pie.html"
  },
  {
@@ -660,7 +2211,26 @@
   "group": "KRAS KRAS-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/KRAS-KRAS-AF-CBE-pie.html"
  },
  {
@@ -668,7 +2238,18 @@
   "group": "NRAS NRAS-AF",
   "title": "Distance to ligand",
   "caption": "Adagrasib - KRASi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/NRAS-NRAS-AF-distance-histogram.html"
  },
  {
@@ -676,7 +2257,9 @@
   "group": "NRAS NRAS-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/NRAS-NRAS-AF-boxplot.html"
  },
  {
@@ -684,7 +2267,26 @@
   "group": "NRAS NRAS-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/NRAS-NRAS-AF-ABE-pie.html"
  },
  {
@@ -692,7 +2294,26 @@
   "group": "NRAS NRAS-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/NRAS-NRAS-AF-CBE-pie.html"
  },
  {
@@ -700,7 +2321,18 @@
   "group": "HRAS HRAS-AF",
   "title": "Distance to ligand",
   "caption": "Adagrasib - KRASi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/HRAS-HRAS-AF-distance-histogram.html"
  },
  {
@@ -708,7 +2340,9 @@
   "group": "HRAS HRAS-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/HRAS-HRAS-AF-boxplot.html"
  },
  {
@@ -716,7 +2350,26 @@
   "group": "HRAS HRAS-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/HRAS-HRAS-AF-ABE-pie.html"
  },
  {
@@ -724,7 +2377,26 @@
   "group": "HRAS HRAS-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/HRAS-HRAS-AF-CBE-pie.html"
  },
  {
@@ -732,7 +2404,18 @@
   "group": "MRAS MRAS-AF",
   "title": "Distance to ligand",
   "caption": "Adagrasib - KRASi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MRAS-MRAS-AF-distance-histogram.html"
  },
  {
@@ -740,7 +2423,9 @@
   "group": "MRAS MRAS-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/MRAS-MRAS-AF-boxplot.html"
  },
  {
@@ -748,7 +2433,26 @@
   "group": "MRAS MRAS-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MRAS-MRAS-AF-ABE-pie.html"
  },
  {
@@ -756,7 +2460,26 @@
   "group": "MRAS MRAS-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MRAS-MRAS-AF-CBE-pie.html"
  },
  {
@@ -764,7 +2487,18 @@
   "group": "ARAF ARAF-AF",
   "title": "Distance to ligand",
   "caption": "LY3009120 - RAFi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/ARAF-ARAF-AF-distance-histogram.html"
  },
  {
@@ -772,7 +2506,9 @@
   "group": "ARAF ARAF-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/ARAF-ARAF-AF-boxplot.html"
  },
  {
@@ -780,7 +2516,26 @@
   "group": "ARAF ARAF-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/ARAF-ARAF-AF-ABE-pie.html"
  },
  {
@@ -788,7 +2543,26 @@
   "group": "ARAF ARAF-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/ARAF-ARAF-AF-CBE-pie.html"
  },
  {
@@ -796,7 +2570,18 @@
   "group": "BRAF BRAF-AF",
   "title": "Distance to ligand",
   "caption": "LY3009120 - RAFi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/BRAF-BRAF-AF-distance-histogram.html"
  },
  {
@@ -804,7 +2589,9 @@
   "group": "BRAF BRAF-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/BRAF-BRAF-AF-boxplot.html"
  },
  {
@@ -812,7 +2599,26 @@
   "group": "BRAF BRAF-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/BRAF-BRAF-AF-ABE-pie.html"
  },
  {
@@ -820,7 +2626,26 @@
   "group": "BRAF BRAF-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/BRAF-BRAF-AF-CBE-pie.html"
  },
  {
@@ -828,7 +2653,18 @@
   "group": "RAF1 RAF1-AF",
   "title": "Distance to ligand",
   "caption": "LY3009120 - RAFi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/RAF1-RAF1-AF-distance-histogram.html"
  },
  {
@@ -836,7 +2672,9 @@
   "group": "RAF1 RAF1-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/RAF1-RAF1-AF-boxplot.html"
  },
  {
@@ -844,7 +2682,26 @@
   "group": "RAF1 RAF1-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/RAF1-RAF1-AF-ABE-pie.html"
  },
  {
@@ -852,7 +2709,26 @@
   "group": "RAF1 RAF1-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/RAF1-RAF1-AF-CBE-pie.html"
  },
  {
@@ -860,7 +2736,18 @@
   "group": "MAP2K1 MAP2K1-AF",
   "title": "Distance to ligand",
   "caption": "Trametinib - Trametinib-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K1-MAP2K1-AF-distance-histogram.html"
  },
  {
@@ -868,7 +2755,9 @@
   "group": "MAP2K1 MAP2K1-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/MAP2K1-MAP2K1-AF-boxplot.html"
  },
  {
@@ -876,7 +2765,26 @@
   "group": "MAP2K1 MAP2K1-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K1-MAP2K1-AF-ABE-pie.html"
  },
  {
@@ -884,7 +2792,26 @@
   "group": "MAP2K1 MAP2K1-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K1-MAP2K1-AF-CBE-pie.html"
  },
  {
@@ -892,7 +2819,18 @@
   "group": "MAP2K2 MAP2K2-AF",
   "title": "Distance to ligand",
   "caption": "Trametinib - Trametinib-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K2-MAP2K2-AF-distance-histogram.html"
  },
  {
@@ -900,7 +2838,9 @@
   "group": "MAP2K2 MAP2K2-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/MAP2K2-MAP2K2-AF-boxplot.html"
  },
  {
@@ -908,7 +2848,26 @@
   "group": "MAP2K2 MAP2K2-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K2-MAP2K2-AF-ABE-pie.html"
  },
  {
@@ -916,7 +2875,26 @@
   "group": "MAP2K2 MAP2K2-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAP2K2-MAP2K2-AF-CBE-pie.html"
  },
  {
@@ -924,7 +2902,18 @@
   "group": "MAPK1 MAPK1-AF",
   "title": "Distance to ligand",
   "caption": "Temuterkib - ERKi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK1-MAPK1-AF-distance-histogram.html"
  },
  {
@@ -932,7 +2921,9 @@
   "group": "MAPK1 MAPK1-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/MAPK1-MAPK1-AF-boxplot.html"
  },
  {
@@ -940,7 +2931,26 @@
   "group": "MAPK1 MAPK1-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK1-MAPK1-AF-ABE-pie.html"
  },
  {
@@ -948,7 +2958,26 @@
   "group": "MAPK1 MAPK1-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK1-MAPK1-AF-CBE-pie.html"
  },
  {
@@ -956,7 +2985,18 @@
   "group": "MAPK3 MAPK3-AF",
   "title": "Distance to ligand",
   "caption": "Temuterkib - ERKi-DMSO-Z",
+  "width": 604,
   "height": 181,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK3-MAPK3-AF-distance-histogram.html"
  },
  {
@@ -964,7 +3004,9 @@
   "group": "MAPK3 MAPK3-AF",
   "title": "Hit scores by pocket class",
   "caption": "",
+  "width": 226,
   "height": 302,
+  "legend": null,
   "path": "figures/pocket-alphafold/MAPK3-MAPK3-AF-boxplot.html"
  },
  {
@@ -972,7 +3014,26 @@
   "group": "MAPK3 MAPK3-AF",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK3-MAPK3-AF-ABE-pie.html"
  },
  {
@@ -980,7 +3041,26 @@
   "group": "MAPK3 MAPK3-AF",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "In Paralogs",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/MAPK3-MAPK3-AF-CBE-pie.html"
  },
  {
@@ -988,7 +3068,22 @@
   "group": "AllRAS (pooled)",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllRAS-ABE-pie.html"
  },
  {
@@ -996,7 +3091,22 @@
   "group": "AllRAS (pooled)",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllRAS-CBE-pie.html"
  },
  {
@@ -1004,7 +3114,22 @@
   "group": "AllRAF (pooled)",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllRAF-ABE-pie.html"
  },
  {
@@ -1012,7 +3137,22 @@
   "group": "AllRAF (pooled)",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllRAF-CBE-pie.html"
  },
  {
@@ -1020,7 +3160,22 @@
   "group": "AllMEK (pooled)",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllMEK-ABE-pie.html"
  },
  {
@@ -1028,7 +3183,22 @@
   "group": "AllMEK (pooled)",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllMEK-CBE-pie.html"
  },
  {
@@ -1036,7 +3206,22 @@
   "group": "AllERK (pooled)",
   "title": "ABE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllERK-ABE-pie.html"
  },
  {
@@ -1044,7 +3229,22 @@
   "group": "AllERK (pooled)",
   "title": "CBE hit composition",
   "caption": "",
+  "width": 377,
   "height": 302,
+  "legend": [
+   {
+    "label": "In Pocket",
+    "color": "#C19EE0"
+   },
+   {
+    "label": "Out Pocket",
+    "color": "#7CCDF4"
+   },
+   {
+    "label": "Other Genes",
+    "color": "#FFCCCC"
+   }
+  ],
   "path": "figures/pocket-alphafold/AllERK-CBE-pie.html"
  },
  {
@@ -1052,7 +3252,9 @@
   "group": "Pathway",
   "title": "ABE, drug vs DMSO",
   "caption": "",
+  "width": 768,
   "height": 422,
+  "legend": null,
   "path": "figures/splice-heatmaps/ABE-DMSO-norm.html"
  },
  {
@@ -1060,7 +3262,9 @@
   "group": "RAF paralogs",
   "title": "ABE, drug vs DMSO",
   "caption": "",
+  "width": 768,
   "height": 211,
+  "legend": null,
   "path": "figures/splice-heatmaps/ABE-DMSO-norm-RAF.html"
  },
  {
@@ -1068,7 +3272,9 @@
   "group": "Pathway",
   "title": "CBE, drug vs DMSO",
   "caption": "",
+  "width": 768,
   "height": 422,
+  "legend": null,
   "path": "figures/splice-heatmaps/CBE-DMSO-norm.html"
  },
  {
@@ -1076,7 +3282,9 @@
   "group": "RAF paralogs",
   "title": "CBE, drug vs DMSO",
   "caption": "",
+  "width": 768,
   "height": 211,
+  "legend": null,
   "path": "figures/splice-heatmaps/CBE-DMSO-norm-RAF.html"
  },
  {
@@ -1084,7 +3292,9 @@
   "group": "Pathway",
   "title": "ABE, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 422,
+  "legend": null,
   "path": "figures/splice-heatmaps/ABE-Day0-norm.html"
  },
  {
@@ -1092,7 +3302,9 @@
   "group": "RAF paralogs",
   "title": "ABE, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 211,
+  "legend": null,
   "path": "figures/splice-heatmaps/ABE-Day0-norm-RAF.html"
  },
  {
@@ -1100,7 +3312,9 @@
   "group": "Pathway",
   "title": "CBE, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 422,
+  "legend": null,
   "path": "figures/splice-heatmaps/CBE-Day0-norm.html"
  },
  {
@@ -1108,7 +3322,9 @@
   "group": "RAF paralogs",
   "title": "CBE, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 211,
+  "legend": null,
   "path": "figures/splice-heatmaps/CBE-Day0-norm-RAF.html"
  },
  {
@@ -1116,7 +3332,9 @@
   "group": "Pathway",
   "title": "Both editors, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 422,
+  "legend": null,
   "path": "figures/splice-heatmaps/pooled-Day0-norm.html"
  },
  {
@@ -1124,7 +3342,9 @@
   "group": "RAF paralogs",
   "title": "Both editors, drug vs Day 0",
   "caption": "",
+  "width": 768,
   "height": 211,
+  "legend": null,
   "path": "figures/splice-heatmaps/pooled-Day0-norm-RAF.html"
  },
  {
@@ -1132,7 +3352,9 @@
   "group": "Sankey",
   "title": "Validated resistance hits, inhibitor to gene",
   "caption": "grey on-target, pink downstream, blue upstream",
+  "width": 760,
   "height": 620,
+  "legend": null,
   "path": "figures/sankey/validated-hits.html"
  },
  {
@@ -1140,7 +3362,9 @@
   "group": "Validation screen",
   "title": "Clustered heatmap",
   "caption": "523 guides in 14 clusters",
+  "width": 1382,
   "height": 1228,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap.html"
  },
  {
@@ -1148,7 +3372,9 @@
   "group": "MEKi screen",
   "title": "Clustered heatmap",
   "caption": "100 guides in 10 clusters",
+  "width": 1382,
   "height": 768,
+  "legend": null,
   "path": "figures/trajectory/MEKi-heatmap.html"
  },
  {
@@ -1156,7 +3382,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 1 - 2 - 3 - 5 - 10",
   "caption": "141 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_13to2to1to7to11.html"
  },
  {
@@ -1164,7 +3392,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 1 - 2 - 3 - 6",
   "caption": "125 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_13to2to1to6.html"
  },
  {
@@ -1172,7 +3402,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 1 - 2 - 3 - 4",
   "caption": "198 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_13to2to1to4.html"
  },
  {
@@ -1180,7 +3412,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 4 - 8 - 12",
   "caption": "112 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_4to9to5.html"
  },
  {
@@ -1188,7 +3422,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 4 - 7 - 9 - 14",
   "caption": "220 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_4to8to10to0.html"
  },
  {
@@ -1196,7 +3432,9 @@
   "group": "Validation trajectory branches",
   "title": "Clusters 4 - 7 - 9 - 13",
   "caption": "284 guides",
+  "width": 1382,
   "height": 614,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_4to8to10to3.html"
  },
  {
@@ -1204,7 +3442,9 @@
   "group": "Validation trajectory branches",
   "title": "Full trajectory path",
   "caption": "523 guides",
+  "width": 1382,
   "height": 1228,
+  "legend": null,
   "path": "figures/trajectory/Validation-heatmap-Traj_13to2to1to6to7to11to4to8to10to9to5to0to12to3.html"
  },
  {
@@ -1212,7 +3452,66 @@
   "group": "Validation screen",
   "title": "PCA projection, coloured by cluster",
   "caption": "BIC 11533 \u00b7 PC1 49.3%",
+  "width": 680,
   "height": 566,
+  "legend": [
+   {
+    "label": "Cluster 14",
+    "color": "#9edae5"
+   },
+   {
+    "label": "Cluster 3",
+    "color": "#ffbb78"
+   },
+   {
+    "label": "Cluster 2",
+    "color": "#aec7e8"
+   },
+   {
+    "label": "Cluster 13",
+    "color": "#17becf"
+   },
+   {
+    "label": "Cluster 4",
+    "color": "#2ca02c"
+   },
+   {
+    "label": "Cluster 12",
+    "color": "#bcbd22"
+   },
+   {
+    "label": "Cluster 6",
+    "color": "#ff9896"
+   },
+   {
+    "label": "Cluster 5",
+    "color": "#d62728"
+   },
+   {
+    "label": "Cluster 7",
+    "color": "#c5b0d5"
+   },
+   {
+    "label": "Cluster 8",
+    "color": "#8c564b"
+   },
+   {
+    "label": "Cluster 9",
+    "color": "#e377c2"
+   },
+   {
+    "label": "Cluster 10",
+    "color": "#f7b6d2"
+   },
+   {
+    "label": "Cluster 11",
+    "color": "#c7c7c7"
+   },
+   {
+    "label": "Cluster 1",
+    "color": "#1f77b4"
+   }
+  ],
   "path": "figures/trajectory/Validation-scatter-cluster.html"
  },
  {
@@ -1220,7 +3519,9 @@
   "group": "Validation screen",
   "title": "PCA projection, coloured by pseudotime",
   "caption": "BIC 11533 \u00b7 PC1 49.3%",
+  "width": 680,
   "height": 566,
+  "legend": null,
   "path": "figures/trajectory/Validation-scatter-pseudotime.html"
  },
  {
@@ -1228,7 +3529,50 @@
   "group": "MEKi screen",
   "title": "PCA projection, coloured by cluster",
   "caption": "BIC 3586 \u00b7 PC1 52.0%",
+  "width": 680,
   "height": 566,
+  "legend": [
+   {
+    "label": "Cluster 10",
+    "color": "#9edae5"
+   },
+   {
+    "label": "Cluster 3",
+    "color": "#2ca02c"
+   },
+   {
+    "label": "Cluster 5",
+    "color": "#9467bd"
+   },
+   {
+    "label": "Cluster 1",
+    "color": "#1f77b4"
+   },
+   {
+    "label": "Cluster 7",
+    "color": "#f7b6d2"
+   },
+   {
+    "label": "Cluster 4",
+    "color": "#d62728"
+   },
+   {
+    "label": "Cluster 2",
+    "color": "#ff7f0e"
+   },
+   {
+    "label": "Cluster 6",
+    "color": "#c49c94"
+   },
+   {
+    "label": "Cluster 8",
+    "color": "#c7c7c7"
+   },
+   {
+    "label": "Cluster 9",
+    "color": "#dbdb8d"
+   }
+  ],
   "path": "figures/trajectory/MEKi-scatter-cluster.html"
  },
  {
@@ -1236,7 +3580,9 @@
   "group": "MEKi screen",
   "title": "PCA projection, coloured by pseudotime",
   "caption": "BIC 3586 \u00b7 PC1 52.0%",
+  "width": 680,
   "height": 566,
+  "legend": null,
   "path": "figures/trajectory/MEKi-scatter-pseudotime.html"
  },
  {
@@ -1244,7 +3590,18 @@
   "group": "Correlation",
   "title": "All genes",
   "caption": "",
+  "width": 453,
   "height": 302,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#fdb462"
+   },
+   {
+    "label": "CBE",
+    "color": "#fdb462"
+   }
+  ],
   "path": "figures/lof-vs-dms/all-genes-correlation.html"
  },
  {
@@ -1252,7 +3609,18 @@
   "group": "Correlation",
   "title": "PTPN11",
   "caption": "",
+  "width": 453,
   "height": 302,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#fdb462"
+   },
+   {
+    "label": "CBE",
+    "color": "#fdb462"
+   }
+  ],
   "path": "figures/lof-vs-dms/PTPN11-correlation.html"
  },
  {
@@ -1260,7 +3628,18 @@
   "group": "Correlation",
   "title": "KRAS",
   "caption": "",
+  "width": 453,
   "height": 302,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#fdb462"
+   },
+   {
+    "label": "CBE",
+    "color": "#fdb462"
+   }
+  ],
   "path": "figures/lof-vs-dms/KRAS-correlation.html"
  },
  {
@@ -1268,7 +3647,18 @@
   "group": "Correlation",
   "title": "ERK2 (LOF-ERK screen)",
   "caption": "",
+  "width": 453,
   "height": 302,
+  "legend": [
+   {
+    "label": "ABE",
+    "color": "#fdb462"
+   },
+   {
+    "label": "CBE",
+    "color": "#fdb462"
+   }
+  ],
   "path": "figures/lof-vs-dms/MAPK1-LOF-ERK-correlation.html"
  },
  {
@@ -1276,7 +3666,18 @@
   "group": "Hit distribution",
   "title": "All genes (jitterbox)",
   "caption": "",
+  "width": 264,
   "height": 264,
+  "legend": [
+   {
+    "label": "KRAS",
+    "color": "#75cbe6"
+   },
+   {
+    "label": "PTPN11",
+    "color": "#7584e6"
+   }
+  ],
   "path": "figures/lof-vs-dms/all-hit-boxplot-jitterbox.html"
  },
  {
@@ -1284,7 +3685,18 @@
   "group": "Hit distribution",
   "title": "All genes (kde)",
   "caption": "",
+  "width": 264,
   "height": 264,
+  "legend": [
+   {
+    "label": "Qnot hit",
+    "color": "#6495ed"
+   },
+   {
+    "label": "Qhit",
+    "color": "#0000ff"
+   }
+  ],
   "path": "figures/lof-vs-dms/all-hit-boxplot-kde.html"
  },
  {
@@ -1292,7 +3704,9 @@
   "group": "Hit distribution",
   "title": "ERK2 (LOF-ERK screen) (jitterbox)",
   "caption": "",
+  "width": 264,
   "height": 264,
+  "legend": null,
   "path": "figures/lof-vs-dms/MAPK1-hit-boxplot-jitterbox.html"
  },
  {
@@ -1300,7 +3714,18 @@
   "group": "Hit distribution",
   "title": "ERK2 (LOF-ERK screen) (kde)",
   "caption": "",
+  "width": 264,
   "height": 264,
+  "legend": [
+   {
+    "label": "Qnot hit",
+    "color": "#6495ed"
+   },
+   {
+    "label": "Qhit",
+    "color": "#0000ff"
+   }
+  ],
   "path": "figures/lof-vs-dms/MAPK1-hit-boxplot-kde.html"
  },
  {
@@ -1308,7 +3733,54 @@
   "group": "PTPN11",
   "title": "co-crystal structure",
   "caption": "143 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/PTPN11-co-crystal.html"
  },
  {
@@ -1316,7 +3788,54 @@
   "group": "KRAS",
   "title": "co-crystal structure",
   "caption": "777 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/KRAS-co-crystal.html"
  },
  {
@@ -1324,7 +3843,54 @@
   "group": "BRAF",
   "title": "co-crystal structure",
   "caption": "770 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/BRAF-co-crystal.html"
  },
  {
@@ -1332,7 +3898,58 @@
   "group": "MAP2K1",
   "title": "co-crystal structure",
   "caption": "103 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAP2K1-co-crystal.html"
  },
  {
@@ -1340,7 +3957,54 @@
   "group": "MAPK1",
   "title": "co-crystal structure",
   "caption": "69 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAPK1-co-crystal.html"
  },
  {
@@ -1348,7 +4012,54 @@
   "group": "PTPN11",
   "title": "AlphaFold structure",
   "caption": "143 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/PTPN11-AlphaFold.html"
  },
  {
@@ -1356,7 +4067,54 @@
   "group": "KRAS",
   "title": "AlphaFold structure",
   "caption": "777 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/KRAS-AlphaFold.html"
  },
  {
@@ -1364,7 +4122,54 @@
   "group": "NRAS",
   "title": "AlphaFold structure",
   "caption": "301 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/NRAS-AlphaFold.html"
  },
  {
@@ -1372,7 +4177,30 @@
   "group": "HRAS",
   "title": "AlphaFold structure",
   "caption": "137 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/HRAS-AlphaFold.html"
  },
  {
@@ -1380,7 +4208,22 @@
   "group": "MRAS",
   "title": "AlphaFold structure",
   "caption": "33 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MRAS-AlphaFold.html"
  },
  {
@@ -1388,7 +4231,42 @@
   "group": "ARAF",
   "title": "AlphaFold structure",
   "caption": "131 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/ARAF-AlphaFold.html"
  },
  {
@@ -1396,7 +4274,54 @@
   "group": "BRAF",
   "title": "AlphaFold structure",
   "caption": "770 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/BRAF-AlphaFold.html"
  },
  {
@@ -1404,7 +4329,58 @@
   "group": "RAF1",
   "title": "AlphaFold structure",
   "caption": "111 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/RAF1-AlphaFold.html"
  },
  {
@@ -1412,7 +4388,58 @@
   "group": "MAP2K1",
   "title": "AlphaFold structure",
   "caption": "103 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z ABE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAP2K1-AlphaFold.html"
  },
  {
@@ -1420,7 +4447,54 @@
   "group": "MAP2K2",
   "title": "AlphaFold structure",
   "caption": "75 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAP2K2-AlphaFold.html"
  },
  {
@@ -1428,7 +4502,54 @@
   "group": "MAPK1",
   "title": "AlphaFold structure",
   "caption": "69 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "SHP2i-DMSO-Z CBE",
+    "color": "#7584E6"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "RAFi-DMSO-Z CBE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAPK1-AlphaFold.html"
  },
  {
@@ -1436,7 +4557,46 @@
   "group": "MAPK3",
   "title": "AlphaFold structure",
   "caption": "48 patient mutations",
+  "width": 960,
   "height": 652,
+  "legend": [
+   {
+    "label": "Distance",
+    "color": "#000000"
+   },
+   {
+    "label": "KRASi-DMSO-Z ABE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "KRASi-DMSO-Z CBE",
+    "color": "#75CBE6"
+   },
+   {
+    "label": "RAFi-DMSO-Z ABE",
+    "color": "#E68C75"
+   },
+   {
+    "label": "Trametinib-DMSO-Z ABE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "Trametinib-DMSO-Z CBE",
+    "color": "#75E6AE"
+   },
+   {
+    "label": "ERKi-DMSO-Z ABE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "ERKi-DMSO-Z CBE",
+    "color": "#E9B5B5"
+   },
+   {
+    "label": "cBioPortal",
+    "color": "#888888"
+   }
+  ],
   "path": "figures/cbioportal/MAPK3-AlphaFold.html"
  },
  {
@@ -1444,7 +4604,9 @@
   "group": "GOF ABE",
   "title": "DMSO-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-DMSO-Day0-Z.html"
  },
  {
@@ -1452,7 +4614,9 @@
   "group": "GOF ABE",
   "title": "SHP2i-DMSO-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-SHP2i-DMSO-Z.html"
  },
  {
@@ -1460,7 +4624,9 @@
   "group": "GOF ABE",
   "title": "KRASi-DMSO-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-KRASi-DMSO-Z.html"
  },
  {
@@ -1468,7 +4634,9 @@
   "group": "GOF ABE",
   "title": "RAFi-DMSO-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-RAFi-DMSO-Z.html"
  },
  {
@@ -1476,7 +4644,9 @@
   "group": "GOF ABE",
   "title": "Trametinib-DMSO-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-Trametinib-DMSO-Z.html"
  },
  {
@@ -1484,7 +4654,9 @@
   "group": "GOF ABE",
   "title": "ERKi-DMSO-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-ERKi-DMSO-Z.html"
  },
  {
@@ -1492,7 +4664,9 @@
   "group": "GOF ABE",
   "title": "SHP2i-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-SHP2i-Day0-Z.html"
  },
  {
@@ -1500,7 +4674,9 @@
   "group": "GOF ABE",
   "title": "KRASi-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-KRASi-Day0-Z.html"
  },
  {
@@ -1508,7 +4684,9 @@
   "group": "GOF ABE",
   "title": "RAFi-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-RAFi-Day0-Z.html"
  },
  {
@@ -1516,7 +4694,9 @@
   "group": "GOF ABE",
   "title": "Trametinib-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-Trametinib-Day0-Z.html"
  },
  {
@@ -1524,7 +4704,9 @@
   "group": "GOF ABE",
   "title": "ERKi-Day0-Z",
   "caption": "15656 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-ABE-ERKi-Day0-Z.html"
  },
  {
@@ -1532,7 +4714,9 @@
   "group": "GOF CBE",
   "title": "DMSO-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-DMSO-Day0-Z.html"
  },
  {
@@ -1540,7 +4724,9 @@
   "group": "GOF CBE",
   "title": "SHP2i-DMSO-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-SHP2i-DMSO-Z.html"
  },
  {
@@ -1548,7 +4734,9 @@
   "group": "GOF CBE",
   "title": "KRASi-DMSO-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-KRASi-DMSO-Z.html"
  },
  {
@@ -1556,7 +4744,9 @@
   "group": "GOF CBE",
   "title": "RAFi-DMSO-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-RAFi-DMSO-Z.html"
  },
  {
@@ -1564,7 +4754,9 @@
   "group": "GOF CBE",
   "title": "Trametinib-DMSO-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-Trametinib-DMSO-Z.html"
  },
  {
@@ -1572,7 +4764,9 @@
   "group": "GOF CBE",
   "title": "ERKi-DMSO-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-ERKi-DMSO-Z.html"
  },
  {
@@ -1580,7 +4774,9 @@
   "group": "GOF CBE",
   "title": "SHP2i-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-SHP2i-Day0-Z.html"
  },
  {
@@ -1588,7 +4784,9 @@
   "group": "GOF CBE",
   "title": "KRASi-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-KRASi-Day0-Z.html"
  },
  {
@@ -1596,7 +4794,9 @@
   "group": "GOF CBE",
   "title": "RAFi-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-RAFi-Day0-Z.html"
  },
  {
@@ -1604,7 +4804,9 @@
   "group": "GOF CBE",
   "title": "Trametinib-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-Trametinib-Day0-Z.html"
  },
  {
@@ -1612,7 +4814,9 @@
   "group": "GOF CBE",
   "title": "ERKi-Day0-Z",
   "caption": "15614 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-CBE-ERKi-Day0-Z.html"
  },
  {
@@ -1620,7 +4824,9 @@
   "group": "MEKi ABE",
   "title": "DMSO-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-DMSO-Day0-Z.html"
  },
  {
@@ -1628,7 +4834,9 @@
   "group": "MEKi ABE",
   "title": "Trametinib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Trametinib-DMSO-Z.html"
  },
  {
@@ -1636,7 +4844,9 @@
   "group": "MEKi ABE",
   "title": "Trametiglue-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Trametiglue-DMSO-Z.html"
  },
  {
@@ -1644,7 +4854,9 @@
   "group": "MEKi ABE",
   "title": "GDC0623-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-GDC0623-DMSO-Z.html"
  },
  {
@@ -1652,7 +4864,9 @@
   "group": "MEKi ABE",
   "title": "Avutametinib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Avutametinib-DMSO-Z.html"
  },
  {
@@ -1660,7 +4874,9 @@
   "group": "MEKi ABE",
   "title": "Selumetinib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Selumetinib-DMSO-Z.html"
  },
  {
@@ -1668,7 +4884,9 @@
   "group": "MEKi ABE",
   "title": "Mirdametinib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Mirdametinib-DMSO-Z.html"
  },
  {
@@ -1676,7 +4894,9 @@
   "group": "MEKi ABE",
   "title": "MAP855-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-MAP855-DMSO-Z.html"
  },
  {
@@ -1684,7 +4904,9 @@
   "group": "MEKi ABE",
   "title": "Cobimetinib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Cobimetinib-DMSO-Z.html"
  },
  {
@@ -1692,7 +4914,9 @@
   "group": "MEKi ABE",
   "title": "APS_Adagrasib-DMSO-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-APS_Adagrasib-DMSO-Z.html"
  },
  {
@@ -1700,7 +4924,9 @@
   "group": "MEKi ABE",
   "title": "Trametinib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Trametinib-Day0-Z.html"
  },
  {
@@ -1708,7 +4934,9 @@
   "group": "MEKi ABE",
   "title": "Trametiglue-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Trametiglue-Day0-Z.html"
  },
  {
@@ -1716,7 +4944,9 @@
   "group": "MEKi ABE",
   "title": "GDC0623-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-GDC0623-Day0-Z.html"
  },
  {
@@ -1724,7 +4954,9 @@
   "group": "MEKi ABE",
   "title": "Avutametinib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Avutametinib-Day0-Z.html"
  },
  {
@@ -1732,7 +4964,9 @@
   "group": "MEKi ABE",
   "title": "Selumetinib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Selumetinib-Day0-Z.html"
  },
  {
@@ -1740,7 +4974,9 @@
   "group": "MEKi ABE",
   "title": "Mirdametinib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Mirdametinib-Day0-Z.html"
  },
  {
@@ -1748,7 +4984,9 @@
   "group": "MEKi ABE",
   "title": "MAP855-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-MAP855-Day0-Z.html"
  },
  {
@@ -1756,7 +4994,9 @@
   "group": "MEKi ABE",
   "title": "Cobimetinib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-Cobimetinib-Day0-Z.html"
  },
  {
@@ -1764,7 +5004,9 @@
   "group": "MEKi ABE",
   "title": "APS_Adagrasib-Day0-Z",
   "caption": "7775 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-ABE-APS_Adagrasib-Day0-Z.html"
  },
  {
@@ -1772,7 +5014,9 @@
   "group": "MEKi CBE",
   "title": "DMSO-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-DMSO-Day0-Z.html"
  },
  {
@@ -1780,7 +5024,9 @@
   "group": "MEKi CBE",
   "title": "Trametinib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Trametinib-DMSO-Z.html"
  },
  {
@@ -1788,7 +5034,9 @@
   "group": "MEKi CBE",
   "title": "Trametiglue-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Trametiglue-DMSO-Z.html"
  },
  {
@@ -1796,7 +5044,9 @@
   "group": "MEKi CBE",
   "title": "GDC0623-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-GDC0623-DMSO-Z.html"
  },
  {
@@ -1804,7 +5054,9 @@
   "group": "MEKi CBE",
   "title": "Avutametinib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Avutametinib-DMSO-Z.html"
  },
  {
@@ -1812,7 +5064,9 @@
   "group": "MEKi CBE",
   "title": "Selumetinib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Selumetinib-DMSO-Z.html"
  },
  {
@@ -1820,7 +5074,9 @@
   "group": "MEKi CBE",
   "title": "Mirdametinib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Mirdametinib-DMSO-Z.html"
  },
  {
@@ -1828,7 +5084,9 @@
   "group": "MEKi CBE",
   "title": "MAP855-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-MAP855-DMSO-Z.html"
  },
  {
@@ -1836,7 +5094,9 @@
   "group": "MEKi CBE",
   "title": "Cobimetinib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Cobimetinib-DMSO-Z.html"
  },
  {
@@ -1844,7 +5104,9 @@
   "group": "MEKi CBE",
   "title": "APS_Adagrasib-DMSO-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-APS_Adagrasib-DMSO-Z.html"
  },
  {
@@ -1852,7 +5114,9 @@
   "group": "MEKi CBE",
   "title": "Trametinib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Trametinib-Day0-Z.html"
  },
  {
@@ -1860,7 +5124,9 @@
   "group": "MEKi CBE",
   "title": "Trametiglue-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Trametiglue-Day0-Z.html"
  },
  {
@@ -1868,7 +5134,9 @@
   "group": "MEKi CBE",
   "title": "GDC0623-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-GDC0623-Day0-Z.html"
  },
  {
@@ -1876,7 +5144,9 @@
   "group": "MEKi CBE",
   "title": "Avutametinib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Avutametinib-Day0-Z.html"
  },
  {
@@ -1884,7 +5154,9 @@
   "group": "MEKi CBE",
   "title": "Selumetinib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Selumetinib-Day0-Z.html"
  },
  {
@@ -1892,7 +5164,9 @@
   "group": "MEKi CBE",
   "title": "Mirdametinib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Mirdametinib-Day0-Z.html"
  },
  {
@@ -1900,7 +5174,9 @@
   "group": "MEKi CBE",
   "title": "MAP855-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-MAP855-Day0-Z.html"
  },
  {
@@ -1908,7 +5184,9 @@
   "group": "MEKi CBE",
   "title": "Cobimetinib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-Cobimetinib-Day0-Z.html"
  },
  {
@@ -1916,7 +5194,9 @@
   "group": "MEKi CBE",
   "title": "APS_Adagrasib-Day0-Z",
   "caption": "7789 guides",
+  "width": 604,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/MEKi-CBE-APS_Adagrasib-Day0-Z.html"
  },
  {
@@ -1924,7 +5204,9 @@
   "group": "LOF ABE",
   "title": "Dox-UT-Z",
   "caption": "14484 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/LOF-ABE-Dox-UT-Z.html"
  },
  {
@@ -1932,7 +5214,9 @@
   "group": "LOF CBE",
   "title": "Dox-UT-Z",
   "caption": "14439 guides",
+  "width": 1209,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/LOF-CBE-Dox-UT-Z.html"
  },
  {
@@ -1940,7 +5224,9 @@
   "group": "Controls versus essential",
   "title": "GOF, DMSO-Day0-Z",
   "caption": "ABE Control vs ABE Essential p = 4.78e-06; CBE Control vs CBE Essential p = 0.0059",
+  "width": 460,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/GOF-DMSO-Day0-Z-controls.html"
  },
  {
@@ -1948,7 +5234,63 @@
   "group": "Controls versus essential",
   "title": "LOF, UT-Day0-Z",
   "caption": "ABE Control vs ABE Essential p = 6.89e-10; CBE Control vs CBE Essential p = 4.46e-10",
+  "width": 460,
   "height": 307,
+  "legend": null,
   "path": "figures/boxplots/LOF-UT-Day0-Z-controls.html"
+ },
+ {
+  "section": "hit-counts",
+  "group": "Hit counts",
+  "title": "LOF library alone",
+  "caption": "No ERK guides in the LOF library",
+  "width": 755,
+  "height": 377,
+  "legend": [
+   {
+    "label": "ABE hyperactivation",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE hyperactivation",
+    "color": "#FFCCCC"
+   },
+   {
+    "label": "ABE dropout",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE dropout",
+    "color": "#FFCCCC"
+   }
+  ],
+  "path": "figures/hit-counts/hit-counts-LOF-library.html"
+ },
+ {
+  "section": "hit-counts",
+  "group": "Hit counts",
+  "title": "With the ERK-focused screen",
+  "caption": "ERK2 hyperactivation hits from the separate LOF-ERK screen, same cutoff",
+  "width": 755,
+  "height": 377,
+  "legend": [
+   {
+    "label": "ABE hyperactivation",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE hyperactivation",
+    "color": "#FFCCCC"
+   },
+   {
+    "label": "ABE dropout",
+    "color": "#90E0EF"
+   },
+   {
+    "label": "CBE dropout",
+    "color": "#FFCCCC"
+   }
+  ],
+  "path": "figures/hit-counts/hit-counts-with-ERK.html"
  }
 ]
