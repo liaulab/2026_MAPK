@@ -1,4 +1,4 @@
-# 2026 MAPK Submission Analysis
+# Pathway-wide base editing charts chemical-genetic interactions in MAPK signaling.
 
 All code used for MAPK submission analysis and figures
 
