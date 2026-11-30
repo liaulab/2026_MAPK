@@ -213,4 +213,4 @@ Python 3.12, as pinned by `environment.yml`, plus:
 ## The interactive site
 
 `docs/` is the finished site. Open `docs/index.html` in a browser to read it locally.
-This is also published on its own [`Github Page`](https://github.com/liaulab/be-scan](https://liaulab.github.io/2026_MAPK/ ).
+This is also published on its own [`Github Page`](https://liaulab.github.io/2026_MAPK/).
